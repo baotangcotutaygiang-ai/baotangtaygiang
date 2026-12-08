@@ -1273,10 +1273,27 @@
       });
     });
 
-    document.getElementById('playNarrationBtn').addEventListener('click', () => {
-      const txt = document.getElementById('voiceScript').textContent;
-      speakText(txt, currentVoiceLang === 'en' ? 'en-US' : 'vi-VN');
+   // document.getElementById('playNarrationBtn').addEventListener('click', () => {
+      //const txt = document.getElementById('voiceScript').textContent;
+      //speakText(txt, currentVoiceLang === 'en' ? 'en-US' : 'vi-VN');
+  //  });
+    document.getElementById('heroSpeakBtn').addEventListener('click', () => {
+  const a = artifacts[heroIdx];
+  const langKey = window.currentNarrationLang || 'vi';
+  const scriptMap = {
+    vi: a.scriptVi,
+    en: a.scriptEn || a.scriptVi,
+    cotu: a.scriptCotu || a.scriptVi
+  };
+  const audioUrl = (a.audio && a.audio[langKey]) || '';
+  if (typeof window.playCleanNarration === 'function') {
+    window.playCleanNarration({
+      blocks: [a.title, scriptMap[langKey] || a.scriptVi],
+      audioUrl,
+      lang: langKey
     });
+  }
+});
 
     function applyGrpRot() { groupRotatable.style.transform = `rotateY(${grpRotY}deg) rotateX(${grpRotX}deg)`; }
     document.getElementById('groupStage').addEventListener('mousedown', e => { grpDrag = true; grpSX = e.clientX; });

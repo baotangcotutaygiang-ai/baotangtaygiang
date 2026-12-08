@@ -1697,5 +1697,228 @@
     document.addEventListener('pointerdown', startOnFirstInteract, { once: true });
   })();
 </script>
+  <!-- Bộ đọc thuyết minh đa ngôn ngữ (Ưu tiên file âm thanh chuẩn, tự dự phòng TTS) -->
+<script>
+  (function () {
+    // Cấu hình đường dẫn file .mp3 cho từng mục (nếu có) và văn bản dự phòng
+    const NARRATION_SOURCES = {
+      hero: {
+        audio: {
+          vi: '', // Ví dụ: 'narration/vi/nha-guol.mp3'
+          en: '', // Ví dụ: 'narration/en/nha-guol.mp3'
+          cotu: 'narration/cotu/nha-guol.mp3'
+        },
+        text: {
+          vi: [
+            'Nhà Gươl là trái tim của buôn làng Cơ Tu. Mái nhà vươn cao như đôi cánh, các cột gỗ chạm khắc hình chim Kơ-lang, mặt trời và những biểu tượng sinh sôi.'
+          ],
+          en: [
+            'Nha Guol is the heart of a Co Tu village. Its roof rises like spreading wings, while wooden pillars are carved with Kơ-lang birds, the sun, and motifs of fertility.'
+          ],
+          cotu: [
+            'Nhà Gươl là trái tim của buôn làng Cơ Tu. Mái nhà vươn cao như đôi cánh, các cột gỗ chạm khắc hình chim Kơ-lang, mặt trời và những biểu tượng sinh sôi.'
+          ]
+        }
+      }
+    };
+
+    const audioPlayer = new Audio();
+    audioPlayer.preload = 'none';
+
+    let currentLang = 'vi';
+    let isPlaying = false;
+    let sentenceQueue = [];
+    let sentenceIndex = 0;
+
+    function setDuck(enabled) {
+      if (typeof window.setBgmDuck === 'function') {
+        window.setBgmDuck(Boolean(enabled));
+      }
+    }
+
+    function stopNarration() {
+      isPlaying = false;
+      sentenceQueue = [];
+      sentenceIndex = 0;
+      audioPlayer.pause();
+      audioPlayer.currentTime = 0;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      setDuck(false);
+      updateButtonsUi();
+    }
+
+    function updateButtonsUi() {
+      const heroBtn = document.getElementById('heroSpeakBtn');
+      if (heroBtn) {
+        heroBtn.innerHTML = isPlaying
+          ? '<i class="ri-stop-circle-line"></i> Dừng đọc'
+          : '<i class="ri-volume-up-line"></i> Nghe thuyết minh';
+      }
+      const ringBtn = document.getElementById('ringSpeakBtn');
+      if (ringBtn && !isPlaying) {
+        ringBtn.innerHTML = '<i class="ri-volume-up-line"></i> Đọc vùng này';
+      }
+    }
+
+    function pickBestVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const prefix = langCode.split('-')[0].toLowerCase();
+
+      return (
+        voices.find((v) => v.lang && v.lang.toLowerCase() === langCode.toLowerCase() && !v.localService) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase() === langCode.toLowerCase()) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        null
+      );
+    }
+
+    function splitBlocksToSentences(blocks) {
+      const list = Array.isArray(blocks) ? blocks : [blocks];
+      const result = [];
+      list.forEach((item) => {
+        if (!item) return;
+        const normalized = String(item)
+          .replace(/\s+/g, ' ')
+          .replace(/([.!?;:])([^\s])/g, '$1 $2')
+          .trim();
+        const parts = normalized.match(/[^.!?]+[.!?]*|[^.!?]+$/g) || [];
+        parts.forEach((p) => {
+          const clean = p.trim();
+          if (clean) result.push(clean);
+        });
+      });
+      return result;
+    }
+
+    function runFallbackSpeech(blocks, langKey) {
+      if (!('speechSynthesis' in window)) {
+        stopNarration();
+        return;
+      }
+
+      sentenceQueue = splitBlocksToSentences(blocks);
+      sentenceIndex = 0;
+      if (!sentenceQueue.length) {
+        stopNarration();
+        return;
+      }
+
+      const speechProfile = {
+        vi: { code: 'vi-VN', rate: 0.93, pitch: 1.0 },
+        en: { code: 'en-US', rate: 0.95, pitch: 1.0 },
+        cotu: { code: 'vi-VN', rate: 0.85, pitch: 0.98 }
+      };
+      const cfg = speechProfile[langKey] || speechProfile.vi;
+
+      function speakNext() {
+        if (!isPlaying) return;
+        if (sentenceIndex >= sentenceQueue.length) {
+          stopNarration();
+          return;
+        }
+        const line = sentenceQueue[sentenceIndex++];
+        const utter = new SpeechSynthesisUtterance(line);
+        utter.lang = cfg.code;
+        utter.rate = cfg.rate;
+        utter.pitch = cfg.pitch;
+
+        const voice = pickBestVoice(cfg.code);
+        if (voice) utter.voice = voice;
+
+        utter.onstart = () => setDuck(true);
+        utter.onend = () => {
+          if (isPlaying) speakNext();
+        };
+        utter.onerror = () => {
+          if (isPlaying) speakNext();
+          else stopNarration();
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      window.speechSynthesis.cancel();
+      speakNext();
+    }
+
+    // Hàm gọi đọc chung cho mọi khối văn bản hoặc hiện vật
+    window.playCleanNarration = function ({ blocks, audioUrl, lang }) {
+      const targetLang = lang || currentLang || 'vi';
+      stopNarration();
+      isPlaying = true;
+      updateButtonsUi();
+
+      if (audioUrl) {
+        audioPlayer.src = audioUrl;
+        setDuck(true);
+        audioPlayer.onended = stopNarration;
+        audioPlayer.onerror = () => runFallbackSpeech(blocks, targetLang);
+        audioPlayer.play().catch(() => runFallbackSpeech(blocks, targetLang));
+        return;
+      }
+
+      runFallbackSpeech(blocks, targetLang);
+    };
+
+    window.stopCleanNarration = stopNarration;
+
+    // Gắn sự kiện đổi ngôn ngữ VI / EN / CT
+    document.querySelectorAll('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        document.querySelectorAll('[data-lang]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.lang === currentLang);
+        });
+        const heroTextEl = document.getElementById('heroNarrationText');
+        const heroData = NARRATION_SOURCES.hero;
+        if (heroTextEl && heroData && heroData.text[currentLang]) {
+          heroTextEl.textContent = heroData.text[currentLang][0];
+        }
+        if (isPlaying) {
+          stopNarration();
+        }
+      });
+    });
+
+    // Gắn nút nghe ở Hero
+    const heroSpeakBtn = document.getElementById('heroSpeakBtn');
+    if (heroSpeakBtn) {
+      heroSpeakBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          stopNarration();
+          return;
+        }
+        const heroData = NARRATION_SOURCES.hero;
+        const blocks = (heroData.text && (heroData.text[currentLang] || heroData.text.vi)) || [];
+        const audioUrl = (heroData.audio && heroData.audio[currentLang]) || '';
+        window.playCleanNarration({ blocks, audioUrl, lang: currentLang });
+      });
+    }
+
+    // Gắn nút đọc ở bản đồ 5 vòng đồng tâm
+    const ringSpeakBtn = document.getElementById('ringSpeakBtn');
+    if (ringSpeakBtn) {
+      ringSpeakBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          stopNarration();
+          return;
+        }
+        const heading = document.getElementById('ringHeading')?.textContent || '';
+        const sub = document.getElementById('ringSub')?.textContent || '';
+        const text = document.getElementById('ringText')?.textContent || '';
+        const role = document.getElementById('ringRole')?.textContent || '';
+        window.playCleanNarration({
+          blocks: [heading, sub, text, role],
+          audioUrl: '',
+          lang: currentLang
+        });
+      });
+    }
+  })();
+</script>
 </body>
 </html>

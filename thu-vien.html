@@ -1,4 +1,101 @@
-<script src="gallery-data.js"></script>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư viện ảnh — Bảo tàng Tây Giang</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #0d0c0c;
+      --bg-100: #171514;
+      --fg-50: #fbf8f5;
+      --fg-200: #d8c5b4;
+      --primary-400: #f06454;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg-0);
+      color: var(--fg-50);
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(216, 197, 180, 0.16);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--fg-50);
+      background: var(--bg-100);
+      border: 1px solid rgba(216, 197, 180, 0.22);
+      font-size: 13px;
+    }
+    .back-link:hover {
+      border-color: var(--primary-400);
+    }
+    .gallery-grid {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .gallery-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .photo-card {
+      margin: 0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      background: var(--bg-100);
+      border: 1px solid rgba(216, 197, 180, 0.16);
+    }
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-card figcaption {
+      padding: 0.65rem 0.75rem;
+      font-size: 12.5px;
+      color: var(--fg-200);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1 style="margin:0; font-size:clamp(22px, 3vw, 32px);">Thư viện hình ảnh</h1>
+        <p style="margin:0.35rem 0 0; font-size:13px; color:var(--fg-200);" id="photoCount">Đang tải danh sách ảnh...</p>
+      </div>
+      <a href="index.html" class="back-link">
+        <i class="ri-arrow-left-line"></i> Về trang chủ
+      </a>
+    </header>
+
+    <main id="galleryGrid" class="gallery-grid"></main>
+  </div>
+
+  <script src="gallery-data.js"></script>
   <script>
     const photos = Array.isArray(window.BAO_TANG_GALLERY_PHOTOS)
       ? window.BAO_TANG_GALLERY_PHOTOS
@@ -23,3 +120,5 @@
       });
     }
   </script>
+</body>
+</html>

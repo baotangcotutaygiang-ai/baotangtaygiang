@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ sưu tập hiện vật — Bảo tàng dân tộc Cơ Tu 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+:root {
+  --bg-50: #0d0c0c;
+  --bg-100: #181313;
+  --bg-200: #241919;
+  --bg-300: #3b2422;
+  --fg-50: #f5efe8;
+  --fg-100: #eae1d7;
+  --fg-200: #d8c5b4;
+  --fg-300: #b5a395;
+  --fg-400: #8c7b70;
+  --fg-950: #120909;
+  --primary-300: #f06454;
+  --primary-400: #d93827;
+  --primary-500: #b02517;
+  --secondary-500: #8c5244;
+  --accent-300: #d8c5b4;
+}
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg-50);
+      color: var(--fg-50);
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .font-label { text-transform: uppercase; letter-spacing: 0.14em; }
+    .cotu-weave {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(213, 153, 36, 0.08), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(245, 201, 107, 0.04) 0px, rgba(245, 201, 107, 0.04) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(42, 104, 72, 0.055) 0px, rgba(42, 104, 72, 0.055) 1px, transparent 1px, transparent 14px);
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(37, 51, 39, 0.7);
+      background: rgba(9, 12, 9, 0.92);
+      backdrop-filter: blur(16px);
+    }
+    .header-bar {
+      display: flex; height: 4.5rem; align-items: center; justify-content: space-between; gap: 0.75rem;
+      max-width: 1280px; margin: 0 auto; padding: 0 1.25rem;
+    }
+    .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; overflow: hidden;
+      border: 1px solid rgba(213, 153, 36, 0.45); background: var(--bg-100);
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-pill {
+      display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap;
+      border-radius: 0.75rem; border: 1px solid rgba(37, 51, 39, 0.75);
+      background: rgba(16, 22, 17, 0.85); padding: 0.25rem;
+    }
+    .nav-pill a {
+      text-decoration: none; border-radius: 0.5rem;
+      padding: 0.45rem 0.8rem; font-size: 13px; font-weight: 500; color: var(--fg-300);
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .nav-pill a:hover { color: var(--fg-50); background: rgba(23, 32, 24, 0.7); }
+    .nav-pill a.active {
+      border-color: rgba(213, 153, 36, 0.45); background: var(--bg-50); color: var(--primary-300);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      border-radius: 0.5rem; border: 1px solid rgba(213, 153, 36, 0.32);
+      background: rgba(16, 22, 17, 0.82); padding: 0.32rem 0.7rem;
+      font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--primary-300);
+    }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border-radius: 0.75rem; cursor: pointer; text-decoration: none;
+      border: 1px solid rgba(37, 51, 39, 0.85); background: rgba(16, 22, 17, 0.85);
+      color: var(--fg-200); font-weight: 600; padding: 0.65rem 1rem; font-size: 12px; transition: 0.2s;
+    }
+    .btn-dark:hover { border-color: rgba(213, 153, 36, 0.5); color: var(--primary-300); }
+
+    .filter-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem; margin: 2rem 0 1.25rem;
+    }
+    .filter-pill {
+      cursor: pointer; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 12px;
+      border: 1px solid rgba(37, 51, 39, 0.75); background: rgba(16, 22, 17, 0.75);
+      color: var(--fg-300); transition: 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      border-color: rgba(245, 201, 107, 0.65); background: rgba(213, 153, 36, 0.18);
+      color: var(--primary-300); font-weight: 600;
+    }
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;
+    }
+    .art-card {
+      border-radius: 1rem; border: 1px solid rgba(37, 51, 39, 0.8);
+      background: rgba(16, 22, 17, 0.85); overflow: hidden;
+      display: flex; flex-direction: column; transition: 0.25s;
+    }
+    .art-card:hover {
+      border-color: rgba(213, 153, 36, 0.45); transform: translateY(-3px);
+    }
+    .art-thumb {
+      position: relative; aspect-ratio: 4 / 3; background: #0d120e; overflow: hidden; cursor: zoom-in;
+    }
+    .art-thumb img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+    }
+    .art-card:hover .art-thumb img { transform: scale(1.05); }
+    .art-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      max-width: 860px; width: 100%; border-radius: 1rem;
+      border: 1px solid rgba(213, 153, 36, 0.4); background: var(--bg-100);
+      overflow: hidden;
+    }
+    .modal-box img { width: 100%; max-height: 62vh; object-fit: contain; background: #050705; display: block; }
+  </style>
+</head>
+<body class="cotu-weave">
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <img src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/9209bb67a41294affe3b6ee92d95a658.jpeg" alt="Logo" />
+        </span>
+        <span>
+          <span class="font-heading" style="font-size:15px; font-weight:600; display:block;">Bảo tàng dân tộc Cơ Tu <span class="badge" style="padding:0.1rem 0.35rem; font-size:9px;">3D</span></span>
+          <span style="font-size:10px; color:var(--fg-400);">Bảo tàng số Tây Giang</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill">
+        <a href="index.html">Khám phá</a>
+        <a href="index.html#nhom-3d">Hiện vật 3D</a>
+        <a href="index.html#ban-lang">Bản làng</a>
+        <a href="bosuutap.html" class="active">Bộ sưu tập</a>
+        <a href="index.html#cong-dong">Cộng đồng</a>
+        <a href="index.html#lien-he">Liên hệ</a>
+      </nav>
+       <button type="button" id="bgmToggleBtn" class="btn-dark" style="padding:0.45rem 0.75rem; font-size:12px;" title="Bật / Tắt nhạc nền">
+  <i class="ri-volume-mute-line" id="bgmIcon"></i>
+  <span id="bgmLabel">Nhạc nền</span>
+</button>
+      <a href="index.html" class="btn-dark"><i class="ri-arrow-left-line"></i> Về trang chủ</a>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-top: 2.5rem; padding-bottom: 4.5rem;">
+    <div>
+      <span class="badge"><i class="ri-gallery-line"></i> Di sản vật thể tiêu biểu</span>
+      <h1 class="font-heading" style="margin:0.75rem 0 0; font-size:clamp(28px, 4vw, 42px);">Bộ sưu tập di sản văn hoá Cơ Tu</h1>
+      <p style="margin:0.5rem 0 0; font-size:13.5px; color:var(--fg-300); max-width:44rem;">
+        Khám phá toàn bộ hiện vật kiến trúc, nhạc cụ, trang phục, nghề đan lát và tư liệu đời sống của đồng bào Cơ Tu Tây Giang.
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <div style="display:flex; flex-wrap:wrap; gap:0.45rem;" id="catFilters">
+        <button type="button" class="filter-pill active" data-cat="all">Tất cả hiện vật</button>
+        <button type="button" class="filter-pill" data-cat="Kiến trúc">Kiến trúc</button>
+        <button type="button" class="filter-pill" data-cat="Nhạc cụ">Nhạc cụ</button>
+        <button type="button" class="filter-pill" data-cat="Trang phục">Trang phục</button>
+        <button type="button" class="filter-pill" data-cat="Đan lát">Đan lát</button>
+        <button type="button" class="filter-pill" data-cat="Lễ hội & Đời sống">Lễ hội &amp; Đời sống</button>
+      </div>
+      <div class="font-label" id="totalCount" style="font-size:11px; color:var(--fg-400);"></div>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </main>
+
+  <div class="modal" id="imgModal">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="" />
+      <div style="padding:1.25rem; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem;">
+        <div>
+          <span class="badge" id="modalCat"></span>
+          <h3 class="font-heading" id="modalTitle" style="margin:0.5rem 0 0.2rem; font-size:22px;"></h3>
+          <div id="modalSub" style="font-size:12px; font-style:italic; color:var(--primary-300);"></div>
+          <p id="modalDesc" style="margin:0.6rem 0 0; font-size:13px; line-height:1.6; color:var(--fg-200);"></p>
+        </div>
+        <button type="button" class="btn-dark" id="closeModalBtn"><i class="ri-close-line"></i> Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allItems = [];
+    let currentFilter = 'all';
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      const filtered = allItems.filter(item => currentFilter === 'all' || item.cat === currentFilter);
+      document.getElementById('totalCount').textContent = `Hiển thị ${filtered.length} hiện vật`;
+
+      grid.innerHTML = '';
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'art-card';
+        card.innerHTML = `
+          <div class="art-thumb">
+            <img src="${item.img}" alt="${item.title}" />
+          </div>
+          <div class="art-body">
+            <span class="font-label" style="font-size:10px; color:var(--primary-300);">${item.cat}</span>
+            <h3 class="font-heading" style="margin:0.3rem 0 0.15rem; font-size:19px;">${item.title}</h3>
+            <div style="font-size:11.5px; font-style:italic; color:var(--fg-400);">${item.sub || ''}</div>
+            <p style="margin:0.65rem 0 1rem; font-size:12.5px; line-height:1.55; color:var(--fg-200); flex:1;">${item.desc || ''}</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--fg-400); border-top:1px solid rgba(37,51,39,0.6); padding-top:0.65rem;">
+              <span><i class="ri-map-pin-line"></i> ${item.loc || 'Bảo tàng Cơ Tu'}</span>
+              <span class="view-detail" style="color:var(--primary-300); font-weight:600; cursor:pointer;">Xem lớn ↗</span>
+            </div>
+          </div>
+        `;
+        card.querySelector('.art-thumb img').addEventListener('click', () => openModal(item));
+        card.querySelector('.view-detail').addEventListener('click', () => openModal(item));
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll('#catFilters .filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#catFilters .filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.cat;
+        renderGallery();
+      });
+    });
+
+    const modal = document.getElementById('imgModal');
+    function openModal(item) {
+      document.getElementById('modalImg').src = item.img;
+      document.getElementById('modalCat').textContent = item.cat;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalSub').textContent = `${item.sub || ''} · ${item.loc || ''}`;
+      document.getElementById('modalDesc').textContent = item.desc || '';
+      modal.classList.add('open');
+    }
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+    fetch('collection.json?v=' + Date.now())
+      .then(res => res.json())
+      .then(data => {
+        allItems = data;
+        renderGallery();
+      });
+  </script>
+  <audio id="bgMusic" src="nhac-nen.mp3" loop preload="metadata"></audio>
+<script>
+  (function () {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('bgmToggleBtn');
+    const icon = document.getElementById('bgmIcon');
+    const label = document.getElementById('bgmLabel');
+    if (!audio || !btn) return;
+
+    const NORMAL_VOL = 0.32;
+    const DUCK_VOL = 0.07;
+    let isPlaying = false;
+    let isDucked = false;
+
+    audio.volume = NORMAL_VOL;
+
+    function syncUi() {
+      if (isPlaying) {
+        icon.className = isDucked ? 'ri-volume-down-line' : 'ri-volume-up-line';
+        label.textContent = 'Đang phát';
+        btn.style.borderColor = 'rgba(245, 201, 107, 0.6)';
+        btn.style.color = 'var(--primary-300)';
+      } else {
+        icon.className = 'ri-volume-mute-line';
+        label.textContent = 'Nhạc nền';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    async function toggleMusic() {
+      try {
+        if (!isPlaying) {
+          await audio.play();
+          isPlaying = true;
+        } else {
+          audio.pause();
+          isPlaying = false;
+        }
+        syncUi();
+      } catch (err) {
+        console.warn('Không thể phát nhạc nền:', err);
+      }
+    }
+
+    // Hạ âm lượng nhạc nền khi thuyết minh đang đọc
+    window.setBgmDuck = function (duck) {
+      isDucked = Boolean(duck);
+      audio.volume = isDucked ? DUCK_VOL : NORMAL_VOL;
+      syncUi();
+    };
+
+    btn.addEventListener('click', toggleMusic);
+
+    // Tự khởi động nhẹ nhàng ở tương tác chạm/nhấp đầu tiên nếu muốn
+    const startOnFirstInteract = async () => {
+      if (isPlaying) return;
+      try {
+        await audio.play();
+        isPlaying = true;
+        syncUi();
+      } catch (_) {}
+      document.removeEventListener('pointerdown', startOnFirstInteract);
+    };
+    document.addEventListener('pointerdown', startOnFirstInteract, { once: true });
+  })();
+</script>
+</body>
+</html>

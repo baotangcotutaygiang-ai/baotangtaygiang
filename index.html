@@ -1984,5 +1984,79 @@
     }
   })();
 </script>
+  // Gắn nút đọc ở bản đồ 5 vòng đồng tâm
+  <script>
+  (function () {
+    // Danh sách tất cả ảnh trong thư mục của bạn trên GitHub
+    const LIBRARY_PHOTOS = [
+      { src: 'images/gallery/anh-01.jpg', caption: 'Không gian văn hóa truyền thống Cơ Tu' },
+      { src: 'images/gallery/anh-02.jpg', caption: 'Kiến trúc Nhà Gươl Tây Giang' },
+      { src: 'images/gallery/anh-03.jpg', caption: 'Nghệ thuật dệt thổ cẩm thủ công' },
+      { src: 'images/gallery/anh-04.jpg', caption: 'Âm vang cồng chiêng và lễ hội bản làng' }
+    ];
+
+    const imgEl = document.getElementById('homeBannerImg');
+    const counterEl = document.getElementById('homeBannerCounter');
+    const captionEl = document.getElementById('homeBannerCaption');
+    const shuffleBtn = document.getElementById('homeBannerShuffleBtn');
+    const toggleBtn = document.getElementById('homeBannerToggleBtn');
+    const toggleIcon = document.getElementById('homeBannerToggleIcon');
+    const toggleText = document.getElementById('homeBannerToggleText');
+
+    if (!imgEl || !LIBRARY_PHOTOS.length) return;
+
+    let currentIdx = -1;
+    let isAuto = true;
+    let timer = null;
+
+    function pickRandomIndex(exclude) {
+      if (LIBRARY_PHOTOS.length === 1) return 0;
+      let idx = Math.floor(Math.random() * LIBRARY_PHOTOS.length);
+      if (idx === exclude) {
+        idx = (idx + 1) % LIBRARY_PHOTOS.length;
+      }
+      return idx;
+    }
+
+    function showRandomPhoto() {
+      currentIdx = pickRandomIndex(currentIdx);
+      const item = LIBRARY_PHOTOS[currentIdx];
+
+      imgEl.style.opacity = '0.35';
+      imgEl.src = item.src;
+      imgEl.onload = () => { imgEl.style.opacity = '1'; };
+      imgEl.onerror = () => { imgEl.style.opacity = '1'; };
+
+      if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${LIBRARY_PHOTOS.length}`;
+      if (captionEl) captionEl.textContent = item.caption || `Ảnh ${currentIdx + 1}`;
+    }
+
+    function startAutoShuffle() {
+      if (timer) clearInterval(timer);
+      if (isAuto && LIBRARY_PHOTOS.length > 1) {
+        timer = setInterval(showRandomPhoto, 3500);
+      }
+    }
+
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener('click', () => {
+        showRandomPhoto();
+        startAutoShuffle();
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        isAuto = !isAuto;
+        if (toggleIcon) toggleIcon.className = isAuto ? 'ri-pause-line' : 'ri-play-line';
+        if (toggleText) toggleText.textContent = isAuto ? 'Tự chạy' : 'Tạm dừng';
+        startAutoShuffle();
+      });
+    }
+
+    showRandomPhoto();
+    startAutoShuffle();
+  })();
+</script>
 </body>
 </html>

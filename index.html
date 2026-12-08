@@ -1594,8 +1594,8 @@
     const PLAYLIST = [
       'audio/track1.mp3',
       'audio/track2.mp3',
-      'audio/track3.mp3'
-      'audio/track4.mp3'
+      'audio/track3.mp3',
+      'audio/track4.mp3',
       'audio/track5.mp3'
     ];
 
@@ -1636,19 +1636,20 @@
 
     function syncUi() {
       if (isPlaying) {
-        icon.className = isDucked ? 'ri-volume-down-line' : 'ri-volume-up-line';
-        label.textContent = 'Đang phát';
+        if (icon) icon.className = isDucked ? 'ri-volume-down-line' : 'ri-volume-up-line';
+        if (label) label.textContent = 'Đang phát';
         btn.style.borderColor = 'rgba(245, 201, 107, 0.6)';
         btn.style.color = 'var(--primary-300)';
       } else {
-        icon.className = 'ri-volume-mute-line';
-        label.textContent = 'Nhạc nền';
+        if (icon) icon.className = 'ri-volume-mute-line';
+        if (label) label.textContent = 'Nhạc nền';
         btn.style.borderColor = '';
         btn.style.color = '';
       }
     }
 
-    async function toggleMusic() {
+    async function toggleMusic(e) {
+      if (e) e.stopPropagation();
       try {
         if (!isPlaying) {
           if (!audio.getAttribute('src')) {
@@ -1681,11 +1682,11 @@
 
     btn.addEventListener('click', toggleMusic);
 
-    // Chọn sẵn 1 bài ngẫu nhiên khi mở trang và tự phát ở tương tác đầu tiên
+    // Chọn sẵn 1 bài ngẫu nhiên khi mở trang và tự phát ở tương tác đầu tiên (bỏ qua nếu bấm trực tiếp nút nhạc nền)
     audio.src = pickRandomTrack();
 
-    const startOnFirstInteract = async () => {
-      if (isPlaying) return;
+    const startOnFirstInteract = async (e) => {
+      if (isPlaying || (e && e.target && e.target.closest('#bgmToggleBtn'))) return;
       try {
         await audio.play();
         isPlaying = true;

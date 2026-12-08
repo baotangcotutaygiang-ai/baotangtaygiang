@@ -27,42 +27,6 @@
       display: block;
       transition: opacity 0.4s ease;
     }
-    .home-random-banner-bar {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 0.85rem 1.1rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      background: linear-gradient(to top, rgba(13, 12, 12, 0.92), rgba(13, 12, 12, 0.55), transparent);
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(4, 1fr); } }
-    .gallery-card {
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .gallery-thumb {
-      aspect-ratio: 4 / 3;
-      width: 100%;
-      overflow: hidden;
-      background: var(--bg-50);
-    }
-    .gallery-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-    .gallery-card:hover .gallery-thumb img { transform: scale(1.05); }
 
     :root {
       --bg-50: #0d0c0c;
@@ -718,17 +682,7 @@
       </div>
     </section>
 
-    <!-- 7. Thư viện ảnh & Trình chiếu Banner -->
-    <section id="thu-vien" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
-      <div class="wrap">
-        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1.5rem;">
-          <span class="badge" id="galleryTotalBadge">0 ảnh</span>
-        </div>
-        <div class="gallery-grid reveal" id="libraryGalleryGrid" style="margin-top:1.5rem;"></div>
-      </div>
-    </section>
-
-    <!-- 8. Học liệu song ngữ -->
+    <!-- 7. Học liệu song ngữ -->
     <section style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6);">
       <div class="wrap">
         <div class="card-surface cotu-weave reveal" style="padding:1.75rem;">
@@ -758,7 +712,7 @@
 
     <div class="cotu-divider"></div>
 
-    <!-- 9. Sổ lưu bút di sản & Cộng đồng -->
+    <!-- 8. Sổ lưu bút di sản & Cộng đồng -->
     <section id="cong-dong" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
       <div class="wrap">
         <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
@@ -900,7 +854,16 @@
       </div>
     </section>
 
-    <!-- 10. Chuẩn bị chuyến đi & Liên hệ -->
+    <!-- Banner trình chiếu ảnh -->
+    <section aria-label="Banner trình chiếu" style="padding:2rem 0; border-bottom:1px solid rgba(37,51,39,0.6);">
+      <div class="wrap">
+        <div id="homeBannerSlideshow" class="home-random-banner">
+          <img id="homeBannerImg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Chuẩn bị chuyến đi & Liên hệ -->
     <section id="lien-he" style="padding:4.5rem 0; scroll-margin-top:5rem;">
       <div class="wrap">
         <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
@@ -992,7 +955,7 @@
 
   <div class="cotu-divider"></div>
 
-  <!-- 11. Footer -->
+  <!-- 10. Footer -->
   <footer class="site-footer">
     <div class="wrap">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(37,51,39,0.7);">
@@ -1018,7 +981,7 @@
             <li><a href="#top" style="color:inherit;text-decoration:none;">Trang chủ</a></li>
             <li><a href="#bo-suu-tap" style="color:inherit;text-decoration:none;">Bộ sưu tập</a></li>
             <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Hiện vật 3D</a></li>
-            <li><a href="#thu-vien" style="color:inherit;text-decoration:none;">Thư viện ảnh</a></li>
+            <li><a href="thu-vien.html" style="color:inherit;text-decoration:none;">Thư viện ảnh</a></li>
             <li><a href="#cong-dong" style="color:inherit;text-decoration:none;">Sổ lưu bút cộng đồng</a></li>
             <li><a href="#lien-he" style="color:inherit;text-decoration:none;">Liên hệ</a></li>
           </ul>
@@ -1487,129 +1450,59 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 
-  <!-- Banner trình chiếu & Thư viện ảnh (ưu tiên BAO_TANG_GALLERY_PHOTOS, có fallback an toàn) -->
+  <!-- Banner trình chiếu ngẫu nhiên (chỉ hiển thị ảnh, không chú thích/tiêu đề) -->
   <script>
     (function () {
       const FALLBACK_PHOTOS = [
-        { src: artifacts[0].img, caption: 'Không gian văn hóa truyền thống Cơ Tu — Nhà Gươl Tây Giang' },
-        { src: artifacts[1].img, caption: 'Nhịp trống truyền thống trong sinh hoạt lễ hội bản làng' },
-        { src: artifacts[3].img, caption: 'Nghệ thuật dệt thổ cẩm và hoa văn thủ công Cơ Tu' },
-        { src: artifacts[2].img, caption: 'Âm vang chiêng đồng giữa núi rừng Trường Sơn' }
+        artifacts[0].img,
+        artifacts[1].img,
+        artifacts[2].img,
+        artifacts[3].img
       ];
 
-      const rawPhotos = Array.isArray(window.BAO_TANG_GALLERY_PHOTOS) && window.BAO_TANG_GALLERY_PHOTOS.length
+      const rawList = Array.isArray(window.BAO_TANG_GALLERY_PHOTOS) && window.BAO_TANG_GALLERY_PHOTOS.length
         ? window.BAO_TANG_GALLERY_PHOTOS
         : FALLBACK_PHOTOS;
 
-      const photos = rawPhotos.map((item, i) =>
-        typeof item === 'string'
-          ? { src: item, caption: `Tư liệu ảnh ${i + 1}` }
-          : { src: item.src, caption: item.caption || `Tư liệu ảnh ${i + 1}` }
-      );
+      const sources = rawList
+        .map((item) => (typeof item === 'string' ? item : item && item.src))
+        .filter(Boolean);
 
       const imgEl = document.getElementById('homeBannerImg');
-      const counterEl = document.getElementById('homeBannerCounter');
-      const captionEl = document.getElementById('homeBannerCaption');
-      const shuffleBtn = document.getElementById('homeBannerShuffleBtn');
-      const toggleBtn = document.getElementById('homeBannerToggleBtn');
-      const toggleIcon = document.getElementById('homeBannerToggleIcon');
-      const toggleText = document.getElementById('homeBannerToggleText');
-      const gridEl = document.getElementById('libraryGalleryGrid');
-      const totalBadge = document.getElementById('galleryTotalBadge');
-
-      if (totalBadge) totalBadge.textContent = `${photos.length} ảnh`;
-      if (!imgEl || !photos.length) return;
+      if (!imgEl || !sources.length) return;
 
       let currentIdx = -1;
-      let isAuto = true;
       let timer = null;
 
-      function bindSafeImage(targetImg, item, fallbackLabel) {
-        targetImg.onerror = () => {
-          targetImg.onerror = null;
-          const nextFallback = FALLBACK_PHOTOS[0] && FALLBACK_PHOTOS[0].src;
-          if (nextFallback && targetImg.src !== nextFallback) {
-            targetImg.src = nextFallback;
-          } else {
-            targetImg.src = makeFallbackSvg(fallbackLabel);
-          }
-          targetImg.style.opacity = '1';
-        };
-        targetImg.onload = () => { targetImg.style.opacity = '1'; };
-        targetImg.src = item.src;
-        targetImg.alt = item.caption;
-      }
-
-      function showPhotoAt(idx) {
-        currentIdx = ((idx % photos.length) + photos.length) % photos.length;
-        const item = photos[currentIdx];
-        imgEl.style.opacity = '0.35';
-        bindSafeImage(imgEl, item, item.caption);
-        if (counterEl) counterEl.textContent = `${currentIdx + 1} / ${photos.length}`;
-        if (captionEl) captionEl.textContent = item.caption;
-      }
-
       function pickRandomIndex(exclude) {
-        if (photos.length === 1) return 0;
-        let idx = Math.floor(Math.random() * photos.length);
-        if (idx === exclude) idx = (idx + 1) % photos.length;
+        if (sources.length === 1) return 0;
+        let idx = Math.floor(Math.random() * sources.length);
+        if (idx === exclude) idx = (idx + 1) % sources.length;
         return idx;
       }
 
       function showRandomPhoto() {
-        showPhotoAt(pickRandomIndex(currentIdx));
-      }
+        currentIdx = pickRandomIndex(currentIdx);
+        const src = sources[currentIdx];
 
-      function startAutoShuffle() {
-        if (timer) clearInterval(timer);
-        if (isAuto && photos.length > 1) {
-          timer = setInterval(showRandomPhoto, 3500);
-        }
-      }
-
-      if (gridEl) {
-        gridEl.innerHTML = '';
-        photos.forEach((item, i) => {
-          const card = document.createElement('div');
-          card.className = 'card-surface gallery-card';
-          card.innerHTML = `
-            <div class="gallery-thumb">
-              <img loading="lazy" alt="${item.caption}" />
-            </div>
-            <div style="padding:0.75rem 0.9rem;">
-              <div class="font-label" style="font-size:9px; color:var(--primary-300);">Ảnh #${String(i + 1).padStart(2, '0')}</div>
-              <div style="margin-top:0.25rem; font-size:12px; color:var(--fg-100);">${item.caption}</div>
-            </div>
-          `;
-          const thumbImg = card.querySelector('img');
-          bindSafeImage(thumbImg, item, item.caption);
-          card.addEventListener('click', () => {
-            showPhotoAt(i);
-            startAutoShuffle();
-            document.getElementById('homeBannerSlideshow')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          });
-          gridEl.appendChild(card);
-        });
-      }
-
-      if (shuffleBtn) {
-        shuffleBtn.addEventListener('click', () => {
-          showRandomPhoto();
-          startAutoShuffle();
-        });
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          isAuto = !isAuto;
-          if (toggleIcon) toggleIcon.className = isAuto ? 'ri-pause-line' : 'ri-play-line';
-          if (toggleText) toggleText.textContent = isAuto ? 'Tự chạy' : 'Tạm dừng';
-          startAutoShuffle();
-        });
+        imgEl.style.opacity = '0.35';
+        imgEl.onload = () => { imgEl.style.opacity = '1'; };
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          if (FALLBACK_PHOTOS[0] && imgEl.src !== FALLBACK_PHOTOS[0]) {
+            imgEl.src = FALLBACK_PHOTOS[0];
+          } else {
+            imgEl.src = makeFallbackSvg('Banner');
+          }
+          imgEl.style.opacity = '1';
+        };
+        imgEl.src = src;
       }
 
       showRandomPhoto();
-      startAutoShuffle();
+      if (sources.length > 1) {
+        timer = setInterval(showRandomPhoto, 3500);
+      }
     })();
   </script>
 

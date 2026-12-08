@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảo tàng dân tộc Cơ Tu 3D — Tây Giang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+   :root {
+  --bg-50: #0d0c0c;
+  --bg-100: #181313;
+  --bg-200: #241919;
+  --bg-300: #3b2422;
+  --fg-50: #f5efe8;
+  --fg-100: #eae1d7;
+  --fg-200: #d8c5b4;
+  --fg-300: #b5a395;
+  --fg-400: #8c7b70;
+  --fg-950: #120909;
+  --primary-300: #f06454;
+  --primary-400: #d93827;
+  --primary-500: #b02517;
+  --secondary-500: #8c5244;
+  --accent-300: #d8c5b4;
+}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body 
+{
+      margin: 0;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg-50);
+      color: var(--fg-50);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-heading { font-family: 'Playfair Display', Georgia, serif; }
+    .font-label { font-family: 'Be Vietnam Pro', sans-serif; text-transform: uppercase; letter-spacing: 0.14em; }
+
+    /* Họa tiết thổ cẩm & vệt phân cách */
+    .cotu-weave {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(213, 153, 36, 0.08), transparent 45%),
+        repeating-linear-gradient(45deg, rgba(245, 201, 107, 0.04) 0px, rgba(245, 201, 107, 0.04) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(-45deg, rgba(42, 104, 72, 0.055) 0px, rgba(42, 104, 72, 0.055) 1px, transparent 1px, transparent 14px);
+    }
+    .cotu-divider {
+      height: 8px;
+      width: 100%;
+      background-image: repeating-linear-gradient(90deg, rgba(213,153,36,0.45) 0 12px, transparent 12px 24px);
+      opacity: 0.55;
+    }
+
+    /* Hiệu ứng chuyển động */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-3d { animation: floatSoft 4.5s ease-in-out infinite; }
+
+    @keyframes sheenSweep {
+      0% { transform: translateX(-160%) skewX(-16deg); opacity: 0; }
+      25% { opacity: 1; }
+      65%, 100% { transform: translateX(260%) skewX(-16deg); opacity: 0; }
+    }
+    .sheen {
+      position: absolute; inset: 0; width: 55%; pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      animation: sheenSweep 5.5s ease-in-out infinite;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex; gap: 1rem; width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px) { .wrap { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .wrap { padding: 0 2.5rem; } }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(37, 51, 39, 0.7);
+      background: rgba(9, 12, 9, 0.9);
+      backdrop-filter: blur(16px);
+    }
+    .header-bar {
+      display: flex; height: 4.5rem; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0 1rem;
+    }
+    @media (min-width: 1024px) { .header-bar { padding: 0 2.5rem; } }
+
+    .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; overflow: hidden;
+      border: 1px solid rgba(213, 153, 36, 0.45); background: var(--bg-100);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+    .nav-pill {
+      display: none; align-items: center; gap: 0.25rem;
+      border-radius: 0.75rem; border: 1px solid rgba(37, 51, 39, 0.75);
+      background: rgba(16, 22, 17, 0.85); padding: 0.25rem;
+    }
+    @media (min-width: 1024px) { .nav-pill { display: flex; } }
+    .nav-pill a {
+      text-decoration: none; white-space: nowrap; border-radius: 0.5rem;
+      padding: 0.45rem 0.8rem; font-size: 13px; font-weight: 500; color: var(--fg-300);
+      border: 1px solid transparent; transition: all 0.2s;
+    }
+    .nav-pill a:hover { color: var(--fg-50); background: rgba(23, 32, 24, 0.7); }
+    .nav-pill a.active {
+      border-color: rgba(213, 153, 36, 0.45); background: var(--bg-50); color: var(--primary-300);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      border-radius: 0.5rem; border: 1px solid rgba(213, 153, 36, 0.32);
+      background: rgba(16, 22, 17, 0.82); padding: 0.32rem 0.7rem;
+      font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--primary-300);
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border-radius: 0.75rem; border: none; cursor: pointer; text-decoration: none;
+      background: linear-gradient(135deg, var(--primary-400), var(--primary-500));
+      color: var(--fg-950); font-weight: 700; transition: all 0.2s;
+      box-shadow: 0 6px 20px rgba(213, 153, 36, 0.22);
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      border-radius: 0.75rem; cursor: pointer; text-decoration: none;
+      border: 1px solid rgba(37, 51, 39, 0.85); background: rgba(16, 22, 17, 0.8);
+      color: var(--fg-100); font-weight: 600; transition: all 0.2s;
+    }
+    .btn-dark:hover { border-color: rgba(213, 153, 36, 0.5); color: var(--primary-300); }
+
+    .card-surface {
+      border-radius: 1rem; border: 1px solid rgba(37, 51, 39, 0.75);
+      background: rgba(16, 22, 17, 0.82); backdrop-filter: blur(8px);
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .card-surface:hover { border-color: rgba(213, 153, 36, 0.35); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 1024px) { .grid-2 { grid-template-columns: repeat(12, 1fr); gap: 2.5rem; } }
+
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    /* 3D Stage */
+    .stage-frame {
+      position: relative; aspect-ratio: 16 / 11; width: 100%; overflow: hidden;
+      border-radius: 0.9rem; border: 1px solid rgba(37, 51, 39, 0.8);
+      background: radial-gradient(circle at 50% 42%, rgba(213, 153, 36, 0.14), transparent 60%),
+                  linear-gradient(180deg, var(--bg-100), var(--bg-50));
+      perspective: 1200px; user-select: none;
+    }
+    .stage-art {
+      width: 240px; aspect-ratio: 4 / 3; border-radius: 0.75rem; overflow: hidden;
+      position: relative; border: 1px solid rgba(245, 201, 107, 0.35);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.65);
+    }
+    @media (min-width: 640px) { .stage-art { width: 310px; } }
+    .stage-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* Concentric village */
+    .concentric-wrap {
+      position: relative; aspect-ratio: 1 / 1; width: 100%; max-width: 400px;
+      border-radius: 1.5rem; border: 1px solid rgba(37, 51, 39, 0.75);
+      background: radial-gradient(circle at 50% 50%, rgba(213, 153, 36, 0.08), transparent 68%),
+                  linear-gradient(180deg, var(--bg-100), var(--bg-50));
+      padding: 0.75rem;
+    }
+    .ring-circle {
+      position: absolute; border-radius: 9999px; cursor: pointer;
+      border: 1px solid rgba(135, 125, 108, 0.28); background: transparent;
+      transition: all 0.25s;
+    }
+    .ring-circle:hover { border-color: rgba(245, 201, 107, 0.55); background: rgba(213, 153, 36, 0.06); }
+    .ring-circle.active {
+      border-color: var(--primary-400); background: rgba(213, 153, 36, 0.14);
+      box-shadow: 0 0 22px rgba(213, 153, 36, 0.2);
+    }
+
+    /* Collection bento */
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 1024px) {
+      .bento-grid { grid-template-columns: 1.15fr 1fr 1fr; }
+      .bento-hero { grid-row: span 2; min-height: 460px; }
+    }
+    .bento-card {
+      position: relative; overflow: hidden; border-radius: 1rem;
+      border: 1px solid rgba(37, 51, 39, 0.75); background: var(--bg-100);
+      display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px;
+    }
+    .bento-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .bento-card:hover img { transform: scale(1.05); }
+    .bento-overlay {
+      position: relative; z-index: 2; padding: 1.25rem;
+      background: linear-gradient(to top, rgba(9,12,9,0.95), rgba(9,12,9,0.62) 60%, transparent);
+    }
+
+    /* Tabs & pills */
+    .filter-pill {
+      cursor: pointer; border-radius: 0.5rem; padding: 0.4rem 0.75rem; font-size: 11px;
+      border: 1px solid rgba(37, 51, 39, 0.75); background: rgba(16, 22, 17, 0.75);
+      color: var(--fg-300); transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: rgba(213, 153, 36, 0.4); color: var(--fg-100); }
+    .filter-pill.active {
+      border-color: rgba(245, 201, 107, 0.65); background: rgba(213, 153, 36, 0.18);
+      color: var(--primary-300); font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%; border-radius: 0.65rem; border: 1px solid rgba(37, 51, 39, 0.9);
+      background: rgba(9, 12, 9, 0.85); color: var(--fg-50); padding: 0.65rem 0.85rem;
+      font-family: inherit; font-size: 13px; outline: none; transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary-400); }
+
+    footer.site-footer {
+      border-top: 1px solid rgba(37, 51, 39, 0.75); background: var(--bg-100); padding: 3.5rem 0 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-bar">
+      <a href="#top" class="brand">
+        <span class="brand-icon">
+          <img src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/9209bb67a41294affe3b6ee92d95a658.jpeg" alt="Logo Bảo tàng Cơ Tu" onerror="this.style.display='none'" />
+        </span>
+        <span style="display:flex; flex-direction:column; line-height:1.15;">
+          <span style="display:flex; align-items:center; gap:0.35rem;">
+            <span class="font-heading" style="font-size:15px; font-weight:600;">Bảo tàng dân tộc Cơ Tu</span>
+            <span class="badge" style="padding:0.1rem 0.35rem; font-size:9px;">3D</span>
+          </span>
+          <span style="font-size:10px; color:var(--fg-400);">Bảo tàng số Tây Giang</span>
+        </span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Điều hướng">
+        <a href="#top" class="active">Khám phá</a>
+        <a href="#nhom-3d">Hiện vật 3D</a>
+        <a href="#ban-lang">Bản làng</a>
+        <a href="#bo-suu-tap">Bộ sưu tập</a>
+        <a href="#cong-dong">Cộng đồng</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <div style="display:inline-flex; border-radius:0.65rem; border:1px solid rgba(37,51,39,0.8); background:var(--bg-100); padding:0.2rem;">
+          <button type="button" id="bgmToggleBtn" class="btn-dark" style="padding:0.45rem 0.75rem; font-size:12px;" title="Bật / Tắt nhạc nền">
+  <i class="ri-volume-mute-line" id="bgmIcon"></i>
+  <span id="bgmLabel">Nhạc nền</span>
+</button>
+          <button type="button" class="filter-pill active" id="btnVI" style="padding:0.25rem 0.55rem; border:none;">VI</button>
+          <button type="button" class="filter-pill" id="btnEN" style="padding:0.25rem 0.55rem; border:none;">EN</button>
+        </div>
+        <a href="tel:+84976988605" class="btn-dark" style="width:2.2rem; height:2.2rem; padding:0;" aria-label="Gọi bảo tàng">
+          <i class="ri-phone-line"></i>
+        </a>
+        <a href="#lien-he" class="btn-gold" style="padding:0.58rem 0.95rem; font-size:12px; white-space:nowrap;">Đặt lịch tham quan</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero & Sân khấu 3D trực tiếp -->
+    <section class="cotu-weave" style="position:relative; padding:2.5rem 0 4rem; border-bottom:1px solid rgba(37,51,39,0.6); overflow:hidden;">
+      <img src="https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20Guol%20communal%20longhouse%20with%20tall%20thatched%20saddle%20roof%20and%20carved%20wooden%20pillars%20in%20a%20misty%20mountain%20village%2C%20warm%20golden%20late%20afternoon%20light%2C%20deep%20green%20forest%20surroundings%2C%20cinematic%20editorial%20photography&width=900&height=1050&seq=cotu-hero-guol-card&orientation=portrait" alt="" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0.18; filter:blur(4px); pointer-events:none;" onerror="this.style.display='none'" />
+      <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(9,12,9,0.72), rgba(9,12,9,0.92), var(--bg-50)); pointer-events:none;"></div>
+
+      <div class="wrap" style="position:relative; z-index:2;">
+        <div class="grid-2" style="align-items:center;">
+          <div style="grid-column: span 6;" class="reveal is-visible">
+            <span class="badge"><i class="ri-map-pin-2-line"></i> Bảo tàng số · Xã Tây Giang, Đà Nẵng</span>
+            <h1 class="font-heading" style="margin:1rem 0 0; font-size:clamp(32px, 4.4vw, 50px); line-height:1.15; font-weight:600;">
+              Chạm vào hồn gỗ &amp; nhịp rừng <span style="color:var(--accent-300);">văn hoá Cơ Tu</span> <span style="font-weight:400; color:var(--fg-200);">trong không gian 3D</span>
+            </h1>
+            <p style="margin:1.1rem 0 0; font-size:14px; line-height:1.65; color:var(--fg-300); max-width:34rem;">
+              Bước vào buôn làng giữa sương mây Trường Sơn: xoay ngắm từng thớ gỗ chạm khắc trên mái Nhà Gươl, nghe nhịp chiêng trầm hùng và khám phá câu chuyện bản sắc qua lời thuyết minh tiếng Việt, tiếng Anh và tiếng Cơ Tu.
+            </p>
+            <div style="margin-top:1.75rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <a href="#bo-suu-tap" class="btn-gold" style="padding:0.8rem 1.35rem; font-size:13px;">
+                Bước vào bộ sưu tập <i class="ri-arrow-right-line"></i>
+              </a>
+              <a href="#nhom-3d" class="btn-dark" style="padding:0.8rem 1.2rem; font-size:13px;">
+                <i class="ri-box-3-line"></i> Xem hiện vật 3D
+              </a>
+            </div>
+
+            <div style="margin-top:2rem; padding-top:1.25rem; border-top:1px solid rgba(37,51,39,0.7); display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem;">
+              <div style="display:flex; gap:0.5rem;">
+                <span style="width:1.75rem; height:1.75rem; border-radius:0.5rem; background:rgba(213,153,36,0.14); color:var(--primary-300); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ri-box-3-line"></i></span>
+                <div>
+                  <div class="font-heading" style="font-size:12px; font-weight:600; color:var(--primary-300);">Tương tác 3D</div>
+                  <div style="font-size:10px; color:var(--fg-400);">Xoay ngắm từng thớ gỗ, đường đan</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <span style="width:1.75rem; height:1.75rem; border-radius:0.5rem; background:rgba(213,153,36,0.14); color:var(--primary-300); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ri-translate-2"></i></span>
+                <div>
+                  <div class="font-heading" style="font-size:12px; font-weight:600; color:var(--primary-300);">Thuyết minh 3 ngôn ngữ</div>
+                  <div style="font-size:10px; color:var(--fg-400);">Việt – Anh – Cơ Tu, nghe ngay trên trình duyệt</div>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.5rem;">
+                <span style="width:1.75rem; height:1.75rem; border-radius:0.5rem; background:rgba(213,153,36,0.14); color:var(--primary-300); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ri-user-voice-line"></i></span>
+                <div>
+                  <div class="font-heading" style="font-size:12px; font-weight:600; color:var(--primary-300);">Lời kể bản địa</div>
+                  <div style="font-size:10px; color:var(--fg-400);">Già làng và nghệ nhân kể lại</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="grid-column: span 6;" class="reveal is-visible">
+            <div class="card-surface" style="padding:0.9rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.7rem;">
+                <span class="badge"><span style="width:6px;height:6px;border-radius:99px;background:var(--primary-400);"></span> Sân khấu 3D trực tiếp</span>
+                <button type="button" id="heroSpeakBtn" class="badge" style="cursor:pointer; background:rgba(213,153,36,0.15);">
+                  <i class="ri-volume-up-line"></i> Nghe kể
+                </button>
+              </div>
+
+              <div class="stage-frame" id="heroStage">
+                <div class="cotu-weave" style="position:absolute; inset:0; opacity:0.45;"></div>
+                <span class="badge" style="position:absolute; left:0.75rem; top:0.75rem; z-index:20;"><i class="ri-rotate-lock-line"></i> 360°</span>
+                <span style="position:absolute; right:0.75rem; top:0.75rem; z-index:20; border-radius:0.5rem; border:1px solid rgba(37,51,39,0.8); background:rgba(9,12,9,0.82); padding:0.25rem 0.6rem; font-size:10px; color:var(--fg-300);">
+                  <i class="ri-drag-move-2-line"></i> Kéo ngang để xoay
+                </span>
+
+                <div class="float-3d" style="position:relative; z-index:10; height:100%; display:flex; align-items:center; justify-content:center; cursor:grab;">
+                  <div id="heroRotatable" class="stage-art" style="transform: rotateY(3deg) rotateX(4deg); transition: transform 0.25s ease-out;">
+                    <img id="heroArtImg" alt="Nhà Gươl truyền thống" />
+                    <div class="sheen"></div>
+                  </div>
+                </div>
+
+                <div style="position:absolute; inset:auto 0 0 0; z-index:20; padding:0.75rem; background:linear-gradient(to top, var(--bg-50), rgba(9,12,9,0.75), transparent); display:flex; justify-content:space-between; align-items:flex-end;">
+                  <div>
+                    <span id="heroArtCat" class="font-label" style="font-size:9px; color:var(--primary-300); display:block;">Kiến trúc</span>
+                    <div id="heroArtTitle" class="font-heading" style="font-size:15px; font-weight:600;">Nhà Gươl truyền thống</div>
+                    <div id="heroArtSub" class="font-heading" style="font-size:10px; font-style:italic; color:var(--fg-300);">Guol Communal House</div>
+                  </div>
+                  <div style="display:flex; gap:0.3rem;">
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="heroLeft"><i class="ri-arrow-left-s-line"></i></button>
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="heroRight"><i class="ri-arrow-right-s-line"></i></button>
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="heroReset"><i class="ri-refresh-line" style="font-size:13px;"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="no-scrollbar" style="margin-top:0.75rem; display:flex; align-items:center; gap:0.45rem; overflow-x:auto; padding-bottom:0.2rem;" id="heroTabs">
+                <span class="font-label" style="font-size:9px; color:var(--fg-400); flex-shrink:0;">Hiện vật 3D</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Ba giá trị cốt lõi -->
+    <section style="border-bottom:1px solid rgba(37,51,39,0.6); background:rgba(16,22,17,0.55); padding:2.5rem 0;">
+      <div class="wrap">
+        <div class="grid-3">
+          <div class="reveal" style="padding:0.5rem;">
+            <div class="badge" style="width:2.4rem;height:2.4rem;justify-content:center;padding:0;margin-bottom:0.8rem;"><i class="ri-home-4-line" style="font-size:17px;"></i></div>
+            <h2 class="font-heading" style="margin:0 0 0.4rem; font-size:16px;">Hiện vật được gìn giữ</h2>
+            <p style="margin:0; font-size:12px; line-height:1.6; color:var(--fg-300);">Hơn 120 hiện vật gốc cùng kho tư liệu số hoá về kiến trúc, nhạc cụ, trang phục và nghề thủ công của người Cơ Tu.</p>
+          </div>
+          <div class="reveal" style="padding:0.5rem;">
+            <div class="badge" style="width:2.4rem;height:2.4rem;justify-content:center;padding:0;margin-bottom:0.8rem;"><i class="ri-user-voice-line" style="font-size:17px;"></i></div>
+            <h2 class="font-heading" style="margin:0 0 0.4rem; font-size:16px;">Câu chuyện bản địa</h2>
+            <p style="margin:0; font-size:12px; line-height:1.6; color:var(--fg-300);">Mỗi hiện vật đi kèm lời kể của già làng và nghệ nhân, giúp du khách hiểu đúng ý nghĩa văn hoá thay vì chỉ ngắm nhìn.</p>
+          </div>
+          <div class="reveal" style="padding:0.5rem;">
+            <div class="badge" style="width:2.4rem;height:2.4rem;justify-content:center;padding:0;margin-bottom:0.8rem;"><i class="ri-hand-heart-line" style="font-size:17px;"></i></div>
+            <h2 class="font-heading" style="margin:0 0 0.4rem; font-size:16px;">Trải nghiệm sống</h2>
+            <p style="margin:0; font-size:12px; line-height:1.6; color:var(--fg-300);">Lớp dệt thổ cẩm, đêm cồng chiêng và các buổi nhuộm chàm đưa di sản ra khỏi tủ kính để trở thành ký ức thật.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Về bảo tàng -->
+    <section style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6);">
+      <div class="wrap">
+        <div class="grid-2" style="align-items:center;">
+          <div style="grid-column: span 5;" class="reveal">
+            <div class="card-surface" style="overflow:hidden; aspect-ratio:4/4.6;">
+              <img id="aboutMuseumImg" src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/a84b8de1899ca119bf342537de8b0499.jpeg" alt="Bảo tàng dân tộc Cơ Tu Tây Giang" style="width:100%; height:100%; object-fit:cover; display:block;" />
+            </div>
+          </div>
+          <div style="grid-column: span 7;" class="reveal">
+            <span class="badge">Về bảo tàng</span>
+            <h2 class="font-heading" style="margin:0.9rem 0 0; font-size:clamp(26px, 3.5vw, 38px); line-height:1.2;">Một không gian để di sản Cơ Tu được kể đúng cách</h2>
+            <p style="margin:1rem 0 0.75rem; font-size:13.5px; line-height:1.7; color:var(--fg-300);">
+              Bảo tàng Cơ Tu Tây Giang được hình thành từ mong muốn gìn giữ những giá trị văn hoá đang dần khuất sau những cánh rừng và lớp sương mù của dãy Trường Sơn. Đây không chỉ là nơi trưng bày hiện vật, mà còn là điểm gặp gỡ giữa cộng đồng người Cơ Tu với du khách và các nhà nghiên cứu.
+            </p>
+            <p style="margin:0; font-size:13.5px; line-height:1.7; color:var(--fg-300);">
+              Mỗi không gian trưng bày được sắp đặt theo mạch câu chuyện: từ ngôi nhà chung Gươl, tiếng chiêng trong lễ hội, bàn tay đan gùi của người đàn ông, đến đường kim hoa văn của người phụ nữ.
+            </p>
+            <div class="grid-3" style="margin-top:1.5rem;">
+              <div class="card-surface" style="padding:0.85rem;">
+                <div class="font-label" style="font-size:9px; color:var(--primary-400);">Địa bàn</div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);">10 thôn của các xã vùng cao Tây Giang</div>
+              </div>
+              <div class="card-surface" style="padding:0.85rem;">
+                <div class="font-label" style="font-size:9px; color:var(--primary-400);">Cộng đồng</div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);">Người Cơ Tu (Ka Tu) và các dân tộc anh em</div>
+              </div>
+              <div class="card-surface" style="padding:0.85rem;">
+                <div class="font-label" style="font-size:9px; color:var(--primary-400);">Bộ sưu tập</div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);">Kiến trúc · Nhạc cụ · Trang phục · Đan lát</div>
+              </div>
+            </div>
+            <div style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.75rem;">
+              <a href="#bo-suu-tap" class="btn-gold" style="padding:0.65rem 1.15rem; font-size:12px;">Xem bộ sưu tập hiện vật <i class="ri-arrow-right-line"></i></a>
+              <a href="#lien-he" class="btn-dark" style="padding:0.65rem 1.15rem; font-size:12px;">Liên hệ tham quan</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bản đồ không gian bản làng Cơ Tu đồng tâm -->
+    <section id="ban-lang" class="cotu-weave" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
+      <div class="wrap">
+        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; padding-bottom:1.5rem; border-bottom:1px solid rgba(37,51,39,0.7);">
+          <div style="max-width:42rem;">
+            <span class="badge">Nghiên cứu không gian bản làng</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(26px, 3.5vw, 38px); line-height:1.2;">Bản đồ không gian bản làng Cơ Tu đồng tâm</h2>
+            <p style="margin:0.65rem 0 0; font-size:13.5px; line-height:1.65; color:var(--fg-300);">
+              Quy hoạch làng truyền thống của người Cơ Tu tuân theo trật tự vũ trụ đồng tâm: cột tế T’kơơr ở trung tâm, Nhà Gươl uy nghiêm, vòng sân hội rồi đến hiên đan gùi, dệt thổ cẩm và vành đai rừng thiêng bao bọc.
+            </p>
+          </div>
+          <span class="badge"><i class="ri-focus-3-line"></i> 5 lớp không gian</span>
+        </div>
+
+        <div class="grid-2 reveal" style="margin-top:2rem; align-items:center;">
+          <div style="grid-column: span 6; display:flex; flex-direction:column; align-items:center;">
+            <div class="concentric-wrap">
+              <div style="position:relative; width:100%; height:100%;">
+                <button type="button" class="ring-circle" data-ring="4" style="inset:3%;" aria-label="Vành đai rừng thiêng"></button>
+                <button type="button" class="ring-circle" data-ring="3" style="inset:21%;" aria-label="Vành đai nhà sàn & thủ công"></button>
+                <button type="button" class="ring-circle" data-ring="2" style="inset:39%;" aria-label="Vòng sân hội"></button>
+                <button type="button" class="ring-circle" data-ring="1" style="inset:57%;" aria-label="Trái tim cộng đồng"></button>
+                <button type="button" class="ring-circle active" data-ring="0" style="inset:74%;" aria-label="Tâm điểm vũ trụ"></button>
+                <div style="pointer-events:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:flex; flex-direction:column; align-items:center; gap:0.2rem;">
+                  <span style="width:2.75rem;height:2.75rem;border-radius:9999px;border:1px solid rgba(213,153,36,0.55);background:var(--bg-50);color:var(--primary-300);display:flex;align-items:center;justify-content:center;"><i class="ri-focus-3-line" style="font-size:18px;"></i></span>
+                  <span class="font-label" id="ringRoman" style="font-size:9px;color:var(--primary-300);">I</span>
+                </div>
+                <span class="font-label" style="pointer-events:none;position:absolute;left:50%;top:0.4rem;transform:translateX(-50%);font-size:9px;color:var(--fg-400);white-space:nowrap;">Vành đai rừng thiêng</span>
+                <span class="font-label" style="pointer-events:none;position:absolute;bottom:0.4rem;left:50%;transform:translateX(-50%);font-size:9px;color:var(--fg-400);white-space:nowrap;">Tâm điểm vũ trụ</span>
+              </div>
+            </div>
+
+            <div style="margin-top:1rem; display:flex; flex-wrap:wrap; justify-content:center; gap:0.45rem;" id="ringBtns">
+              <button type="button" class="filter-pill active" data-ring="0">I. Tâm điểm vũ trụ</button>
+              <button type="button" class="filter-pill" data-ring="1">II. Trái tim cộng đồng</button>
+              <button type="button" class="filter-pill" data-ring="2">III. Vòng sân hội</button>
+              <button type="button" class="filter-pill" data-ring="3">IV. Vành đai nhà sàn &amp; hiên thủ công</button>
+              <button type="button" class="filter-pill" data-ring="4">V. Vành đai rừng thiêng &amp; suối đầu nguồn</button>
+            </div>
+          </div>
+
+          <div style="grid-column: span 6;">
+            <div class="card-surface" style="padding:1.5rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="badge" id="ringZoneTag">Vùng không gian I</span>
+                <span class="badge" style="padding:0.35rem;"><i class="ri-focus-3-line"></i></span>
+              </div>
+              <h3 class="font-heading" id="ringHeading" style="margin:0.85rem 0 0.2rem; font-size:24px;">Tâm điểm vũ trụ</h3>
+              <div class="font-heading" id="ringSub" style="font-size:13px; font-style:italic; color:var(--primary-300);">Cột tế T’kơơr (Xơ-nur)</div>
+
+              <div style="margin-top:1rem; border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.75rem 1rem;">
+                <div class="font-label" style="font-size:9px; color:var(--fg-400);">Thuật ngữ nhân học không gian</div>
+                <div style="margin-top:0.25rem; font-size:13px; font-weight:600;">Ritual axis <span style="font-weight:400; color:var(--fg-400); font-size:11px;">/kən'sen.trik 'rɪtʃ.u.əl 'kɔː.t.jə.d/</span></div>
+              </div>
+
+              <p id="ringText" style="margin:1rem 0; font-size:13px; line-height:1.65; color:var(--fg-200);">
+                Chính giữa sân làng là cột tế T’kơơr chạm khắc đôi cánh chim Kơ-lang, đóng vai trò tâm điểm hình học và tâm linh nơi hội tụ sinh khí của cả cộng đồng.
+              </p>
+
+              <div style="border-radius:0.75rem; border:1px solid rgba(42,104,72,0.45); background:rgba(42,104,72,0.12); padding:0.65rem 0.9rem; font-size:12px; color:#8fd3ae;" id="ringAxisNote">
+                <i class="ri-leaf-line"></i> Trục thiêng kết nối Đất – Người – Thần linh (Giàng)
+              </div>
+
+              <div style="margin-top:1rem; border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.6); padding:0.75rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.65rem;">
+                  <img id="ringFeatImg" alt="" style="width:2.5rem; height:2.5rem; border-radius:0.5rem; object-fit:cover;" />
+                  <div>
+                    <div class="font-label" style="font-size:9px; color:var(--fg-400);">Hiện vật tiêu biểu</div>
+                    <div id="ringFeatName" style="font-size:13px; font-weight:600;">Chiêng đồng Cơ Tu</div>
+                  </div>
+                </div>
+                <a href="#nhom-3d" class="btn-gold" style="padding:0.45rem 0.85rem; font-size:11px;">Xem hiện vật <i class="ri-arrow-right-line"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Bộ sưu tập di sản văn hoá Cơ Tu Tây Giang -->
+    <section id="bo-suu-tap" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
+      <div class="wrap">
+        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem; margin-bottom:1.75rem;">
+          <div style="max-width:42rem;">
+            <span class="badge">Di sản vật thể tiêu biểu</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(26px, 3.5vw, 38px);">Bộ sưu tập di sản văn hoá Cơ Tu Tây Giang</h2>
+            <p style="margin:0.6rem 0 0; font-size:13.5px; color:var(--fg-300);">
+              Từ mái Nhà Gươl sừng sững, nhịp trống, gùi Ba-hieng, chiêng đồng đến trang phục thổ cẩm và tượng tê tê — mỗi hiện vật là một chứng tích sống động của một vùng rừng.
+            </p>
+          </div>
+          <a href="bosuutap.html" class="btn-dark" style="padding:0.65rem 1.1rem; font-size:12px;">Xem toàn bộ danh mục <i class="ri-arrow-right-line"></i></a>
+        </div>
+
+        <div class="bento-grid reveal" id="collectionBento"></div>
+      </div>
+    </section>
+
+    <!-- 6. Xoay hiện vật theo từng nhóm -->
+    <section id="nhom-3d" class="cotu-weave" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
+      <div class="wrap">
+        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+          <div>
+            <span class="badge">Trưng bày hiện vật 3D</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(26px, 3.5vw, 38px);">Xoay hiện vật theo từng nhóm</h2>
+            <p style="margin:0.6rem 0 0; font-size:13.5px; color:var(--fg-300); max-width:40rem;">
+              Chọn nhóm hiện vật, kéo ngang để xoay góc nhìn, rồi bật lời thuyết minh bằng tiếng Việt, tiếng Anh hoặc tiếng Cơ Tu. Phần tóm tắt bên cạnh giúp bạn nắm nhanh chất liệu, niên đại và không gian trưng bày.
+            </p>
+          </div>
+          <a href="bosuutap.html" class="btn-dark" style="padding:0.65rem 1.1rem; font-size:12px;">Toàn bộ bộ sưu tập <i class="ri-arrow-right-line"></i></a>
+        </div>
+
+        <div class="reveal" style="margin-top:1.5rem; display:flex; flex-wrap:wrap; gap:0.6rem;" id="groupTabs">
+          <button type="button" class="filter-pill active" data-group="all">Tất cả nhóm (5)</button>
+          <button type="button" class="filter-pill" data-group="Kiến trúc">Kiến trúc · Nhà Gươl</button>
+          <button type="button" class="filter-pill" data-group="Nhạc cụ">Nhạc cụ · Trống &amp; chiêng</button>
+          <button type="button" class="filter-pill" data-group="Trang phục">Trang phục · Thổ cẩm</button>
+          <button type="button" class="filter-pill" data-group="Đan lát">Đan lát · Gùi Ba-hieng</button>
+        </div>
+
+        <div class="grid-2 reveal" style="margin-top:1.5rem; align-items:start;">
+          <div style="grid-column: span 6;">
+            <div class="card-surface" style="padding:0.9rem;">
+              <div class="stage-frame" id="groupStage">
+                <div class="cotu-weave" style="position:absolute; inset:0; opacity:0.45;"></div>
+                <span class="badge" style="position:absolute; left:0.75rem; top:0.75rem; z-index:20;"><i class="ri-rotate-lock-line"></i> 360°</span>
+                <span style="position:absolute; right:0.75rem; top:0.75rem; z-index:20; border-radius:0.5rem; border:1px solid rgba(37,51,39,0.8); background:rgba(9,12,9,0.82); padding:0.25rem 0.6rem; font-size:10px; color:var(--fg-300);">
+                  <i class="ri-drag-move-2-line"></i> Kéo ngang để xoay
+                </span>
+                <div class="float-3d" style="position:relative; z-index:10; height:100%; display:flex; align-items:center; justify-content:center; cursor:grab;">
+                  <div id="groupRotatable" class="stage-art" style="transform: rotateY(2deg) rotateX(3deg); transition: transform 0.25s ease-out;">
+                    <img id="groupImg" alt="" />
+                    <div class="sheen"></div>
+                  </div>
+                </div>
+                <div style="position:absolute; inset:auto 0 0 0; z-index:20; padding:0.75rem; background:linear-gradient(to top, var(--bg-50), rgba(9,12,9,0.75), transparent); display:flex; justify-content:space-between; align-items:flex-end;">
+                  <div>
+                    <span id="groupCatLabel" class="font-label" style="font-size:9px; color:var(--primary-300); display:block;">Kiến trúc</span>
+                    <div id="groupTitle" class="font-heading" style="font-size:15px; font-weight:600;">Nhà Gươl truyền thống</div>
+                    <div id="groupSub" class="font-heading" style="font-size:10px; font-style:italic; color:var(--fg-300);">Guol Communal House</div>
+                  </div>
+                  <div style="display:flex; gap:0.3rem;">
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="grpLeft"><i class="ri-arrow-left-s-line"></i></button>
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="grpRight"><i class="ri-arrow-right-s-line"></i></button>
+                    <button type="button" class="btn-dark" style="width:2rem;height:2rem;padding:0;border-radius:99px;" id="grpReset"><i class="ri-refresh-line" style="font-size:13px;"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <div id="groupItemSelector" style="margin-top:0.75rem; display:flex; flex-wrap:wrap; gap:0.4rem;"></div>
+            </div>
+          </div>
+
+          <div style="grid-column: span 6;">
+            <div class="card-surface" style="padding:1.4rem;">
+              <div style="display:flex; gap:0.5rem; align-items:center;">
+                <span class="badge" id="detailCatBadge">Kiến trúc</span>
+                <span class="btn-dark" id="detailEraBadge" style="padding:0.25rem 0.6rem; font-size:10px; border-radius:0.45rem;">Phục dựng 2019</span>
+              </div>
+              <h3 class="font-heading" id="detailName" style="margin:0.75rem 0 0.2rem; font-size:24px;">Nhà Gươl truyền thống</h3>
+              <div class="font-heading" id="detailEn" style="font-size:12px; font-style:italic; color:var(--fg-300);">Guol Communal House</div>
+
+              <div style="margin-top:1rem; border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
+                <div class="font-label" style="font-size:9px; color:var(--primary-300); margin-bottom:0.35rem;"><i class="ri-file-text-line"></i> Tóm tắt hiện vật</div>
+                <p id="detailSummary" style="margin:0; font-size:12.5px; line-height:1.6; color:var(--fg-200);"></p>
+              </div>
+
+              <div style="margin-top:0.85rem; display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+                <div style="border-radius:0.65rem; border:1px solid rgba(37,51,39,0.7); background:rgba(9,12,9,0.55); padding:0.7rem;">
+                  <div class="font-label" style="font-size:9px; color:var(--fg-400);">Chất liệu</div>
+                  <div id="detailMat" style="margin-top:0.25rem; font-size:12px; font-weight:600;">Gỗ, mây tre, lá mây</div>
+                </div>
+                <div style="border-radius:0.65rem; border:1px solid rgba(37,51,39,0.7); background:rgba(9,12,9,0.55); padding:0.7rem;">
+                  <div class="font-label" style="font-size:9px; color:var(--fg-400);">Kích thước</div>
+                  <div id="detailSize" style="margin-top:0.25rem; font-size:12px; font-weight:600;">Cao 12 m · Dài 18 m</div>
+                </div>
+                <div style="border-radius:0.65rem; border:1px solid rgba(37,51,39,0.7); background:rgba(9,12,9,0.55); padding:0.7rem;">
+                  <div class="font-label" style="font-size:9px; color:var(--fg-400);">Niên đại</div>
+                  <div id="detailEra" style="margin-top:0.25rem; font-size:12px; font-weight:600;">Phục dựng 2019</div>
+                </div>
+                <div style="border-radius:0.65rem; border:1px solid rgba(37,51,39,0.7); background:rgba(9,12,9,0.55); padding:0.7rem;">
+                  <div class="font-label" style="font-size:9px; color:var(--fg-400);">Trưng bày</div>
+                  <div id="detailLoc" style="margin-top:0.25rem; font-size:12px; font-weight:600;">Sân trung tâm bảo tàng</div>
+                </div>
+              </div>
+
+              <div style="margin-top:0.9rem; border-radius:0.75rem; border:1px solid rgba(37,51,39,0.8); background:rgba(9,12,9,0.7); padding:0.85rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                  <span class="font-label" style="font-size:9.5px; color:var(--primary-300);"><i class="ri-volume-up-line"></i> Lời thuyết minh</span>
+                  <span style="font-size:10px; color:var(--fg-400);">3 ngôn ngữ</span>
+                </div>
+                <div style="display:flex; gap:0.4rem; margin-bottom:0.7rem;" id="voiceLangBtns">
+                  <button type="button" class="filter-pill active" data-vlang="vi">VI Tiếng Việt</button>
+                  <button type="button" class="filter-pill" data-vlang="en">EN English</button>
+                  <button type="button" class="filter-pill" data-vlang="ct">CT Tiếng Cơ Tu</button>
+                </div>
+                <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.6rem;">
+                  <button type="button" id="playNarrationBtn" class="btn-gold" style="width:2.35rem;height:2.35rem;padding:0;border-radius:99px;flex-shrink:0;"><i class="ri-play-fill"></i></button>
+                  <div>
+                    <div style="font-size:12px; font-weight:700;" id="voiceTitle">Tiếng Việt <span style="font-weight:400; color:var(--primary-300);">Sẵn sàng</span></div>
+                    <div style="font-size:10.5px; color:var(--fg-400);" id="voiceSub">Bản thuyết minh trực tiếp trên trình duyệt</div>
+                  </div>
+                </div>
+                <p id="voiceScript" style="margin:0; font-size:12px; line-height:1.6; color:var(--fg-200); border-top:1px solid rgba(37,51,39,0.6); padding-top:0.6rem;"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Học liệu song ngữ -->
+    <section style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6);">
+      <div class="wrap">
+        <div class="card-surface cotu-weave reveal" style="padding:1.75rem;">
+          <div class="grid-2" style="align-items:center;">
+            <div style="grid-column: span 5;">
+              <span class="badge">Học liệu song ngữ</span>
+              <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(24px, 3vw, 34px); line-height:1.2;">Kể chuyện bản làng Cơ Tu với bạn bè quốc tế</h2>
+              <p style="margin:0.75rem 0 0; font-size:13px; line-height:1.65; color:var(--fg-300);">
+                Chạm vào từng thuật ngữ để nghe phát âm tiếng Anh và xem cách chuyển tải những nét đẹp nguyên bản của Tây Giang sang ngôn ngữ học thuật quốc tế.
+              </p>
+              <div style="margin-top:1.25rem; display:flex; flex-wrap:wrap; gap:0.6rem;">
+                <a href="#bo-suu-tap" class="btn-gold" style="padding:0.65rem 1rem; font-size:12px;">Mở bộ sưu tập hiện vật</a>
+                <button type="button" id="speakAllTermsBtn" class="btn-dark" style="padding:0.65rem 1rem; font-size:12px;"><i class="ri-volume-up-line"></i> Nghe thuyết minh thuật ngữ</button>
+              </div>
+              <div style="margin-top:1rem; border-radius:0.75rem; border:1px solid rgba(213,153,36,0.35); background:rgba(213,153,36,0.08); padding:0.75rem; font-size:11.5px; color:var(--fg-200);">
+                <i class="ri-volume-up-line" style="color:var(--primary-300);"></i> Giọng đọc do trình duyệt tạo trên thiết bị của bạn. Bạn luôn có thể đọc phiên âm IPA ngay dưới mỗi thuật ngữ.
+              </div>
+            </div>
+
+            <div style="grid-column: span 7;">
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.75rem;" id="glossaryGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cotu-divider"></div>
+
+    <!-- 8. Sổ lưu bút di sản & Cộng đồng -->
+    <section id="cong-dong" style="padding:4.5rem 0; border-bottom:1px solid rgba(37,51,39,0.6); scroll-margin-top:5rem;">
+      <div class="wrap">
+        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+          <div style="max-width:42rem;">
+            <span class="badge">Sổ lưu bút di sản</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(26px, 3.5vw, 38px);">Cảm nhận thực tế &amp; góp ý từ cộng đồng</h2>
+            <p style="margin:0.6rem 0 0; font-size:13.5px; color:var(--fg-300);">
+              Những chia sẻ chân thật từ khách tham quan, giáo viên, sinh viên và nghệ nhân bản địa. Mỗi phản hồi đều được bảo tàng đọc để chỉnh sửa phần thuyết minh và bổ sung hiện vật.
+            </p>
+          </div>
+          <a href="#form-gop-y" class="btn-gold" style="padding:0.65rem 1.1rem; font-size:12px;"><i class="ri-edit-line"></i> Gửi cảm nghĩ của bạn</a>
+        </div>
+
+        <div class="grid-4 reveal" style="margin-top:1.5rem;">
+          <div class="card-surface" style="padding:1rem;">
+            <div class="font-label" style="font-size:9px; color:var(--primary-300);"><i class="ri-star-line"></i> Đánh giá trải nghiệm</div>
+            <div style="margin-top:0.35rem; font-size:22px; font-weight:700;">4.8 <span style="font-size:12px; font-weight:400; color:var(--fg-400);">/ 5.0</span></div>
+            <div style="font-size:11px; color:var(--fg-400);">Dựa trên 126 cảm nhận đã gửi</div>
+          </div>
+          <div class="card-surface" style="padding:1rem;">
+            <div class="font-label" style="font-size:9px; color:var(--primary-300);"><i class="ri-shield-check-line"></i> Tính công khai</div>
+            <div style="margin-top:0.35rem; font-size:22px; font-weight:700;">100% <span style="font-size:12px; font-weight:400; color:var(--fg-400);">Công khai</span></div>
+            <div style="font-size:11px; color:var(--fg-400);">Hiển thị ngay sau khi gửi</div>
+          </div>
+          <div class="card-surface" style="padding:1rem;">
+            <div class="font-label" style="font-size:9px; color:var(--primary-300);"><i class="ri-stack-line"></i> Nhóm hiện vật</div>
+            <div style="margin-top:0.35rem; font-size:22px; font-weight:700;">5 <span style="font-size:12px; font-weight:400; color:var(--fg-400);">Nhóm</span></div>
+            <div style="font-size:11px; color:var(--fg-400);">Kiến trúc, nhạc cụ, thổ cẩm...</div>
+          </div>
+          <div class="card-surface" style="padding:1rem;">
+            <div class="font-label" style="font-size:9px; color:var(--primary-300);"><i class="ri-heart-line"></i> Đồng thuận cộng đồng</div>
+            <div style="margin-top:0.35rem; font-size:22px; font-weight:700;">380+ <span style="font-size:12px; font-weight:400; color:var(--fg-400);">Lượt thích</span></div>
+            <div style="font-size:11px; color:var(--fg-400);">Lan toả bản sắc Trường Sơn</div>
+          </div>
+        </div>
+
+        <!-- Dải phản hồi trượt ngang trực tiếp -->
+        <div class="reveal" style="margin-top:1.75rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <span class="font-label" style="font-size:10px; color:var(--primary-300);"><span style="width:6px;height:6px;border-radius:99px;background:var(--primary-400);display:inline-block;"></span> Dải phản hồi trực tiếp</span>
+            <span style="font-size:11px; color:var(--fg-400);">Rê chuột để tạm dừng</span>
+          </div>
+          <div class="marquee-wrap" style="overflow:hidden;">
+            <div class="marquee-track" id="marqueeTrack"></div>
+          </div>
+        </div>
+
+        <!-- Bộ lọc & lưới đánh giá -->
+        <div class="reveal" style="margin-top:2rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;" id="reviewFilters">
+            <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+              <button type="button" class="filter-pill active" data-rfilter="all">Tất cả phản hồi</button>
+              <button type="button" class="filter-pill" data-rfilter="Nhà Gươl">Nhà Gươl</button>
+              <button type="button" class="filter-pill" data-rfilter="Trống & chiêng">Trống &amp; chiêng</button>
+              <button type="button" class="filter-pill" data-rfilter="Gùi Ba-hieng">Gùi Ba-hieng</button>
+              <button type="button" class="filter-pill" data-rfilter="Thổ cẩm">Thổ cẩm</button>
+              <button type="button" class="filter-pill" data-rfilter="Thuyết minh 3 ngôn ngữ">Thuyết minh 3 ngôn ngữ</button>
+              <button type="button" class="filter-pill" data-rfilter="Trải nghiệm tổng thể">Trải nghiệm tổng thể</button>
+            </div>
+            <span class="font-label" id="reviewCountLabel" style="font-size:10px; color:var(--fg-400);">Hiển thị 6 / 6</span>
+          </div>
+
+          <div class="grid-3" id="reviewGrid"></div>
+        </div>
+
+        <!-- 9. Góp ý cộng đồng -->
+        <div id="form-gop-y" class="grid-2 reveal" style="margin-top:3rem; align-items:start; scroll-margin-top:6rem;">
+          <div style="grid-column: span 5;">
+            <span class="badge">Góp ý cộng đồng</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:28px; line-height:1.2;">Bạn thấy điều gì cần chỉnh sửa?</h2>
+            <p style="margin:0.75rem 0 1.25rem; font-size:13px; line-height:1.65; color:var(--fg-300);">
+              Bảo tàng giữ lại từng góp ý để cải thiện phần thuyết minh, góc xoay hiện vật 3D và cách đón tiếp khách tới Tây Giang. Bạn không cần viết dài, chỉ cần điều bạn thực sự thấy.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:0.55rem;">
+              <div class="card-surface" style="padding:0.7rem 0.9rem; font-size:12px; color:#8fd3ae;"><i class="ri-checkbox-circle-line"></i> Thuyết minh ba thứ tiếng</div>
+              <div class="card-surface" style="padding:0.7rem 0.9rem; font-size:12px; color:#8fd3ae;"><i class="ri-checkbox-circle-line"></i> Hiện vật 3D dễ xoay</div>
+              <div class="card-surface" style="padding:0.7rem 0.9rem; font-size:12px; color:#8fd3ae;"><i class="ri-checkbox-circle-line"></i> Hướng dẫn viên bản địa</div>
+            </div>
+            <div class="card-surface" style="margin-top:1rem; padding:0.9rem;">
+              <div class="font-label" style="font-size:9px; color:var(--primary-300);"><i class="ri-time-line"></i> Thời gian phản hồi</div>
+              <p style="margin:0.35rem 0 0; font-size:12px; line-height:1.55; color:var(--fg-300);">Trong 1–2 ngày làm việc. Góp ý về hiện vật gốc sẽ được chuyển tới bộ phận bảo quản.</p>
+            </div>
+          </div>
+
+          <div style="grid-column: span 7;">
+            <form id="feedbackForm" class="card-surface" style="padding:1.5rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <div>
+                  <h3 class="font-heading" style="margin:0; font-size:20px;">Gửi góp ý của bạn</h3>
+                  <div style="font-size:12px; color:var(--fg-400);">Mỗi góp ý đều được bộ phận nội dung của bảo tàng đọc và phản hồi qua email.</div>
+                </div>
+                <span class="badge" style="padding:0.45rem;"><i class="ri-chat-1-line"></i></span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.85rem;">
+                <div>
+                  <label style="display:block; font-size:12px; margin-bottom:0.35rem;">Họ và tên *</label>
+                  <input type="text" id="fbName" required placeholder="Nguyễn Văn A" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:12px; margin-bottom:0.35rem;">Email *</label>
+                  <input type="email" id="fbEmail" required placeholder="ban@email.com" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:12px; margin-bottom:0.35rem;">Chấm điểm trải nghiệm</label>
+                  <select id="fbRating">
+                    <option value="5 sao — Trải nghiệm rất tốt">5 sao — Trải nghiệm rất tốt</option>
+                    <option value="4 sao — Tốt, có thể cải thiện thêm">4 sao — Tốt, có thể cải thiện thêm</option>
+                    <option value="3 sao — Bình thường">3 sao — Bình thường</option>
+                  </select>
+                </div>
+                <div>
+                  <label style="display:block; font-size:12px; margin-bottom:0.35rem;">Bạn đã trải nghiệm qua đâu</label>
+                  <select id="fbChannel">
+                    <option value="Tham quan trực tuyến">Tham quan trực tuyến</option>
+                    <option value="Tham quan trực tiếp tại Tây Giang">Tham quan trực tiếp tại Tây Giang</option>
+                    <option value="Học tập / Nghiên cứu">Học tập / Nghiên cứu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:0.85rem;">
+                <label style="display:block; font-size:12px; margin-bottom:0.35rem;">Nội dung góp ý *</label>
+                <textarea id="fbContent" rows="4" maxlength="500" required placeholder="Điều gì làm bạn hài lòng, điều gì bạn mong bảo tàng cải thiện?"></textarea>
+                <div style="display:flex; justify-content:flex-end; font-size:11px; color:var(--fg-400); margin-top:0.25rem;">
+                  <span id="fbCharCount">0</span>/500 ký tự
+                </div>
+              </div>
+
+              <div id="fbSuccess" style="display:none; margin-bottom:0.85rem; border-radius:0.65rem; border:1px solid rgba(42,104,72,0.6); background:rgba(42,104,72,0.18); padding:0.7rem 0.9rem; font-size:12px; color:#9ce0bc;">
+                <i class="ri-check-line"></i> Cảm ơn bạn! Góp ý đã được ghi nhận và hiển thị vào danh sách phản hồi.
+              </div>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; margin-top:0.4rem;">
+                <span style="font-size:11px; color:var(--fg-400);">Chúng tôi không công khai email của bạn.</span>
+                <button type="submit" class="btn-gold" style="padding:0.65rem 1.2rem; font-size:12px;"><i class="ri-send-plane-line"></i> Gửi góp ý</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Chuẩn bị chuyến đi & Liên hệ -->
+    <section id="lien-he" style="padding:4.5rem 0; scroll-margin-top:5rem;">
+      <div class="wrap">
+        <div class="reveal" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:1rem;">
+          <div>
+            <span class="badge">Chuẩn bị chuyến đi</span>
+            <h2 class="font-heading" style="margin:0.85rem 0 0; font-size:clamp(26px, 3.5vw, 38px);">Lên đường tới bảo tàng</h2>
+            <p style="margin:0.6rem 0 0; font-size:13.5px; color:var(--fg-300); max-width:42rem;">
+              Bảo tàng nằm giữa vùng cao Tây Giang, nơi mây phủ gần như quanh năm. Bạn nên dành ít nhất hai giờ để đi hết các không gian trưng bày, nghe thuyết minh và trò chuyện cùng người dân địa phương.
+            </p>
+          </div>
+          <a href="tel:+84976988605" class="btn-gold" style="padding:0.65rem 1.1rem; font-size:12px;"><i class="ri-map-pin-line"></i> Xem bản đồ &amp; liên hệ</a>
+        </div>
+
+        <div class="grid-3 reveal" style="margin-top:1.75rem;">
+          <div class="card-surface" style="padding:1.25rem;">
+            <div class="badge" style="width:2.2rem;height:2.2rem;justify-content:center;padding:0;margin-bottom:0.75rem;"><i class="ri-route-line"></i></div>
+            <h3 class="font-heading" style="margin:0 0 0.65rem; font-size:16px;">Di chuyển</h3>
+            <ul style="margin:0; padding-left:1rem; font-size:12px; line-height:1.75; color:var(--fg-300);">
+              <li>Cách trung tâm Đà Nẵng khoảng 110 km</li>
+              <li>Đường tỉnh lộ 604, qua thị trấn A Tiêng</li>
+            </ul>
+          </div>
+          <div class="card-surface" style="padding:1.25rem;">
+            <div class="badge" style="width:2.2rem;height:2.2rem;justify-content:center;padding:0;margin-bottom:0.75rem;"><i class="ri-user-voice-line"></i></div>
+            <h3 class="font-heading" style="margin:0 0 0.65rem; font-size:16px;">Hướng dẫn viên bản địa</h3>
+            <ul style="margin:0; padding-left:1rem; font-size:12px; line-height:1.75; color:var(--fg-300);">
+              <li>Thuyết minh Việt – Anh – Cơ Tu</li>
+              <li>Già làng và nghệ nhân kể chuyện</li>
+            </ul>
+          </div>
+          <div class="card-surface" style="padding:1.25rem;">
+            <div class="badge" style="width:2.2rem;height:2.2rem;justify-content:center;padding:0;margin-bottom:0.75rem;"><i class="ri-hand-heart-line"></i></div>
+            <h3 class="font-heading" style="margin:0 0 0.65rem; font-size:16px;">Trải nghiệm tại bảo tàng</h3>
+            <ul style="margin:0; padding-left:1rem; font-size:12px; line-height:1.75; color:var(--fg-300);">
+              <li>Xoay hiện vật 3D theo từng nhóm</li>
+              <li>Nghe thuyết minh ba ngôn ngữ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card-surface reveal" style="margin-top:1.25rem; padding:1rem 1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <div>
+            <div style="font-size:13px; font-weight:700;">Địa chỉ: Thôn Agrồng, xã Tây Giang, thành phố Đà Nẵng</div>
+            <div style="font-size:11.5px; color:var(--fg-400);"></div>
+          </div>
+          <a href="tel:+84976988605" class="btn-dark" style="padding:0.55rem 1rem; font-size:12px;"><i class="ri-phone-line"></i> Gọi bảo tàng</a>
+        </div>
+
+        <div class="card-surface cotu-weave reveal" style="margin-top:1.5rem; padding:1.75rem;">
+          <div class="grid-2" style="align-items:center;">
+            <div style="grid-column: span 5;">
+              <span class="badge">Liên hệ</span>
+              <h3 class="font-heading" style="margin:0.8rem 0 0.5rem; font-size:26px; line-height:1.2;">Bạn muốn nghe câu chuyện Cơ Tu từ chính người kể?</h3>
+              <p style="margin:0 0 1.25rem; font-size:12.5px; line-height:1.65; color:var(--fg-300);">
+                Đặt lịch tham quan theo nhóm, mời hướng dẫn viên bản địa hoặc gửi câu hỏi về hiện vật — bảo tàng luôn sẵn lòng đón tiếp bạn.
+              </p>
+              <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+                <a href="#form-gop-y" class="btn-gold" style="padding:0.65rem 1.1rem; font-size:12px;">Gửi lời nhắn <i class="ri-send-plane-line"></i></a>
+                <a href="mailto:lienhe@baotangcotu.vn" class="btn-dark" style="padding:0.65rem 1.1rem; font-size:12px;"><i class="ri-mail-line"></i></a>
+              </div>
+            </div>
+            <div style="grid-column: span 7; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:1rem;">
+              <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
+                <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-map-pin-line" style="color:var(--primary-300);"></i> Địa chỉ</div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);">Thôn Agrồng, xã Tây Giang, thành phố Đà Nẵng</div>
+              </div>
+              <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
+                <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-phone-line" style="color:var(--primary-300);"></i></div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);"></div>
+              </div>
+              <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
+                <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-translate-2" style="color:var(--primary-300);"></i> Thuyết minh</div>
+                <ul style="margin:0.35rem 0 0; padding-left:1rem; font-size:11.5px; color:var(--fg-300);">
+                  <li>Tiếng Việt</li>
+                  <li>English</li>
+                  <li>Tiếng Cơ Tu</li>
+                </ul>
+              </div>
+              <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
+                <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-camera-line" style="color:var(--primary-300);"></i> Quy định tham quan</div>
+                <div style="margin-top:0.35rem; font-size:11.5px; color:var(--fg-300); line-height:1.5;">Không chạm trực tiếp hiện vật, giữ yên lặng trong khu trưng bày và xin phép khi quay phim.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cotu-divider"></div>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; padding-bottom:2rem; border-bottom:1px solid rgba(37,51,39,0.7);">
+        <div>
+          <a href="#top" class="brand">
+            <span class="brand-icon">
+              <img src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/9209bb67a41294affe3b6ee92d95a658.jpeg" alt="" onerror="this.style.display='none'" />
+            </span>
+            <span>
+              <span class="font-heading" style="font-size:14px; font-weight:600; display:block;">Bảo tàng dân tộc Cơ Tu <span class="badge" style="padding:0.05rem 0.3rem; font-size:8px;">3D</span></span>
+              <span style="font-size:10px; color:var(--fg-400);">Bảo tàng số Tây Giang</span>
+            </span>
+          </a>
+          <p style="margin:0.85rem 0; font-size:12px; line-height:1.6; color:var(--fg-400);">
+            Không gian bảo tàng số lưu giữ và lan toả vẻ đẹp kiến trúc, nhạc cụ và nghề thủ công truyền thống của đồng bào Cơ Tu giữa đại ngàn Trường Sơn.
+          </p>
+          <span class="badge" style="text-transform:none; letter-spacing:0;"><i class="ri-translate-2"></i> Thuyết minh Việt – Anh – Cơ Tu, nghe ngay trên trình duyệt</span>
+        </div>
+
+        <div>
+          <div class="font-label" style="font-size:10px; color:var(--primary-300); margin-bottom:0.75rem;">Khám phá</div>
+          <ul style="list-style:none; margin:0; padding:0; font-size:12.5px; line-height:2; color:var(--fg-300);">
+            <li><a href="#top" style="color:inherit;text-decoration:none;">Trang chủ</a></li>
+            <li><a href="#bo-suu-tap" style="color:inherit;text-decoration:none;">Bộ sưu tập</a></li>
+            <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Hiện vật 3D</a></li>
+            <li><a href="#cong-dong" style="color:inherit;text-decoration:none;">Sổ lưu bút cộng đồng</a></li>
+            <li><a href="#lien-he" style="color:inherit;text-decoration:none;">Liên hệ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-label" style="font-size:10px; color:var(--primary-300); margin-bottom:0.75rem;">Nhóm hiện vật</div>
+          <ul style="list-style:none; margin:0; padding:0; font-size:12.5px; line-height:2; color:var(--fg-300);">
+            <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Kiến trúc</a></li>
+            <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Nhạc cụ</a></li>
+            <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Trang phục</a></li>
+            <li><a href="#nhom-3d" style="color:inherit;text-decoration:none;">Đan lát</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="font-label" style="font-size:10px; color:var(--primary-300); margin-bottom:0.75rem;">Liên hệ</div>
+          <ul style="list-style:none; margin:0; padding:0; font-size:12px; line-height:1.9; color:var(--fg-300);">
+            <li><i class="ri-map-pin-line" style="color:var(--primary-300);"></i> Thôn Agrồng, xã Tây Giang, thành phố Đà Nẵng</li>
+            <li><i class="ri-phone-line" style="color:var(--primary-300);"></i></li>
+            <li><i class="ri-mail-line" style="color:var(--primary-300);"></i> lienhe@baotangcotu.vn</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="padding-top:1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.75rem; font-size:11px; color:var(--fg-400);">
+        <span>© 2026 Bảo tàng Cơ Tu Tây Giang. Bảo tồn và phát huy di sản văn hoá Cơ Tu.</span>
+        <span class="font-label" style="font-size:10px;">Tây Giang · Đà Nẵng · Việt Nam</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ảnh SVG dự phòng nếu link ngoài bị gián đoạn
+    function makeFallbackSvg(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="#131a14"/>
+        <circle cx="400" cy="300" r="180" fill="none" stroke="#d59924" stroke-opacity="0.3" stroke-width="2"/>
+        <text x="400" y="305" text-anchor="middle" fill="#f7f5ef" font-family="Georgia, serif" font-size="26">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    const artifacts = [
+      {
+        id: 'guol',
+        cat: 'Kiến trúc',
+        title: 'Nhà Gươl truyền thống',
+        sub: 'Guol Communal House',
+        era: 'Phục dựng 2019',
+        mat: 'Gỗ, mây tre, lá mây',
+        size: 'Cao 12 m · Dài 18 m',
+        loc: 'Sân trung tâm bảo tàng',
+        summary: 'Ngôi nhà chung của buôn làng, dựng bằng gỗ, mây tre và lá mây với mái dốc vươn cao. Đây là nơi hội họp, diễn ra lễ hội, kể chuyện và lưu giữ ký ức cộng đồng Cơ Tu.',
+        scriptVi: 'Nhà Gươl là trái tim của buôn làng Cơ Tu. Mái nhà vươn cao như đôi cánh, các cột gỗ chạm khắc hình chim Kơ-lang, mặt trời và những biểu tượng sinh sôi.',
+        scriptEn: 'Guol is the heart of a Co Tu village, rising with a high saddle roof and carved timber motifs celebrating community life.',
+        scriptCt: 'Gươl là tơ-mêl bhlang Cơ Tu, nơi pơ-lơng kơ-đhăng và pơ-đớp pr’ngóh.',
+        img: 'https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20Guol%20communal%20longhouse%20with%20tall%20thatched%20saddle%20shaped%20roof%20and%20carved%20wooden%20pillars%2C%20museum%20display%20photography%2C%20dark%20deep%20forest%20green%20background%2C%20warm%20amber%20museum%20spotlight%2C%20editorial%20high%20detail%2C%20cinematic%20soft%20shadow&width=1200&height=900&seq=cotu-guol-house&orientation=landscape'
+      },
+      {
+        id: 'drum',
+        cat: 'Nhạc cụ',
+        title: 'Trống Cơ Tu',
+        sub: 'Co Tu Ceremonial Drum',
+        era: 'Thế kỷ XX',
+        mat: 'Gỗ rừng, da trâu căng, chốt tre',
+        size: 'Dài 78 cm · Đường kính 42 cm',
+        loc: 'Không gian trưng bày số 02',
+        summary: 'Nhạc cụ gõ quan trọng trong các nghi lễ mừng lúa mới, đâm trâu và điệu múa tân tung da dá rộn ràng.',
+        scriptVi: 'Tiếng trống Cơ Tu giục giã nhịp chân múa tân tung da dá quanh ngọn lửa thiêng trong đêm hội.',
+        scriptEn: 'The Co Tu ceremonial drum drives the rhythm of dances and communal rituals across the village yard.',
+        scriptCt: 'T’rống Cơ Tu kơ-hơt m’prôih tân tung da dá.',
+        img: 'https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20ceremonial%20wooden%20drum%20with%20stretched%20buffalo%20hide%20and%20bamboo%20pegs%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20golden%20museum%20lighting%2C%20fine%20wood%20texture%20detail%2C%20editorial%20artifact%20photography&width=1200&height=900&seq=cotu-drum-artifact&orientation=landscape'
+      },
+      {
+        id: 'gong',
+        cat: 'Nhạc cụ',
+        title: 'Chiêng đồng Cơ Tu',
+        sub: 'Sacred Bronze Gong',
+        era: 'Thế kỷ XIX – XX',
+        mat: 'Hợp kim đồng cổ chạm hoa văn',
+        size: 'Đường kính 52 cm',
+        loc: 'Không gian trưng bày số 02',
+        summary: 'Chiêng đồng được trân trọng như báu vật gia đình và bản làng, vang vọng trong lễ hội và nghi thức cầu bình an.',
+        scriptVi: 'Âm thanh trầm ấm của chiêng đồng Cơ Tu lan xa giữa núi rừng Tây Giang, gắn kết con người với Giàng.',
+        scriptEn: 'Resonant bronze gongs echo across mountain valleys during sacred gatherings and harvest festivals.',
+        scriptCt: 'Ching Cơ Tu b’râng bh’rôp đhị p’lơng.',
+        img: 'https://readdy.ai/api/search-image?query=Antique%20bronze%20gong%20with%20central%20boss%20and%20concentric%20engraved%20patterns%2C%20patina%20surface%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20museum%20lighting%2C%20editorial%20artifact%20photography%2C%20high%20detail&width=1200&height=900&seq=cotu-bronze-gong&orientation=landscape'
+      },
+      {
+        id: 'men',
+        cat: 'Trang phục',
+        title: 'Áo nam thổ cẩm',
+        sub: 'Men’s Brocade Tunic',
+        era: 'Truyền thống',
+        mat: 'Sợi bông nhuộm chàm, hạt cườm trắng',
+        size: 'Dài 72 cm · Ngang 58 cm',
+        loc: 'Không gian trưng bày số 04',
+        summary: 'Áo chui đầu nhuộm chàm sẫm kết hợp hoa văn hình học dệt tay và đính cườm đặc trưng của nam giới Cơ Tu.',
+        scriptVi: 'Sắc chàm trầm cùng hoa văn dệt tay thể hiện sự vững chãi và bản sắc trang phục nam giới Cơ Tu.',
+        scriptEn: 'Indigo-dyed weave and geometric beadwork reflect traditional Co Tu menswear craftsmanship.',
+        scriptCt: 'Áo k’đoong Cơ Tu tơ-đâh p’lơng.',
+        img: 'https://readdy.ai/api/search-image?query=Co%20Tu%20ethnic%20men%20brocade%20tunic%20with%20white%20beadwork%20bands%20on%20dark%20indigo%20handwoven%20fabric%2C%20museum%20textile%20display%2C%20dark%20deep%20green%20backdrop%2C%20warm%20golden%20lighting%2C%20editorial%20detail%20photography&width=1200&height=900&seq=cotu-men-brocade&orientation=landscape'
+      },
+      {
+        id: 'basket',
+        cat: 'Đan lát',
+        title: 'Gùi Ba-hieng',
+        sub: 'Ba-hieng Carrying Basket',
+        era: 'Truyền thống',
+        mat: 'Mây, tre nứa rừng đan ba ngăn',
+        size: 'Cao 46 cm · Rộng 34 cm',
+        loc: 'Không gian trưng bày số 03',
+        summary: 'Chiếc gùi đan tay bền chắc ba ngăn nổi tiếng của vùng Ba-hieng, gắn liền với lao động nương rẫy và đời sống hằng ngày.',
+        scriptVi: 'Nghề đan gùi Ba-hieng đòi hỏi sự kiên nhẫn và kỹ thuật chọn mây tre dẻo dai của người đàn ông Cơ Tu.',
+        scriptEn: 'Handwoven rattan and bamboo baskets from Ba-hieng embody practical highland craft.',
+        scriptCt: 'A’râp Ba-hieng tơ-đâh k’rơng.',
+        img: 'https://readdy.ai/api/search-image?query=Traditional%20handwoven%20rattan%20three%20compartment%20carrying%20basket%20with%20shoulder%20straps%2C%20Co%20Tu%20ethnic%20craft%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20spotlight%2C%20editorial%20artifact%20photography%20high%20detail&width=1200&height=900&seq=cotu-bahieng-basket&orientation=landscape'
+      }
+    ];
+
+    // Khởi tạo Hero 3D
+    let heroIdx = 0, heroRotY = 3, heroRotX = 4, heroDrag = false, heroSX = 0;
+    const heroRotatable = document.getElementById('heroRotatable');
+    const heroTabs = document.getElementById('heroTabs');
+
+    function renderHeroArt(idx) {
+      heroIdx = idx;
+      const a = artifacts[idx];
+      const imgEl = document.getElementById('heroArtImg');
+      imgEl.onerror = () => { imgEl.src = makeFallbackSvg(a.title); };
+      imgEl.src = a.img;
+      imgEl.alt = a.title;
+      document.getElementById('heroArtCat').textContent = a.cat;
+      document.getElementById('heroArtTitle').textContent = a.title;
+      document.getElementById('heroArtSub').textContent = a.sub;
+      document.querySelectorAll('#heroTabs .filter-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+
+    artifacts.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter-pill' + (i === 0 ? ' active' : '');
+      b.style.flexShrink = '0';
+      b.style.fontSize = '10px';
+      b.textContent = a.title;
+      b.addEventListener('click', () => renderHeroArt(i));
+      heroTabs.appendChild(b);
+    });
+    renderHeroArt(0);
+
+    function applyHeroRot() { heroRotatable.style.transform = `rotateY(${heroRotY}deg) rotateX(${heroRotX}deg)`; }
+    document.getElementById('heroStage').addEventListener('mousedown', e => { heroDrag = true; heroSX = e.clientX; });
+    window.addEventListener('mouseup', () => { heroDrag = false; });
+    window.addEventListener('mousemove', e => { if (!heroDrag) return; heroRotY += (e.clientX - heroSX) * 0.35; heroSX = e.clientX; applyHeroRot(); });
+    document.getElementById('heroLeft').addEventListener('click', () => { heroRotY -= 18; applyHeroRot(); });
+    document.getElementById('heroRight').addEventListener('click', () => { heroRotY += 18; applyHeroRot(); });
+    document.getElementById('heroReset').addEventListener('click', () => { heroRotY = 3; heroRotX = 4; applyHeroRot(); });
+
+    function speakText(txt, lang = 'vi-VN') {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = lang;
+        window.speechSynthesis.speak(u);
+      }
+    }
+    document.getElementById('heroSpeakBtn').addEventListener('click', () => {
+      const a = artifacts[heroIdx];
+      speakText(a.title + '. ' + a.scriptVi, 'vi-VN');
+    });
+
+    // Bản đồ 5 lớp đồng tâm
+    const ringsData = [
+      { roman: 'I', zone: 'Vùng không gian I', title: 'Tâm điểm vũ trụ', sub: 'Cột tế T’kơơr (Xơ-nur)', text: 'Chính giữa sân làng là cột tế T’kơơr chạm khắc đôi cánh chim Kơ-lang, đóng vai trò tâm điểm hình học và tâm linh nơi hội tụ sinh khí của cả cộng đồng.', axis: 'Trục thiêng kết nối Đất – Người – Thần linh (Giàng)', featName: 'Chiêng đồng Cơ Tu', featImg: 'https://readdy.ai/api/search-image?query=Antique%20bronze%20gong%20with%20central%20boss%20and%20concentric%20engraved%20patterns%2C%20patina%20surface%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20museum%20lighting%2C%20editorial%20artifact%20photography%2C%20high%20detail&width=800&height=600&seq=cotu-village-gong&orientation=landscape' },
+      { roman: 'II', zone: 'Vùng không gian II', title: 'Trái tim cộng đồng', sub: 'Nhà Gươl truyền thống', text: 'Ngôi nhà chung lớn nhất bản làng, nơi già làng bàn việc chung, đón khách quý và truyền dạy văn hoá cho thế hệ trẻ.', axis: 'Không gian sinh hoạt chung & ký ức tập thể', featName: 'Nhà Gươl truyền thống', featImg: artifacts[0].img },
+      { roman: 'III', zone: 'Vùng không gian III', title: 'Vòng sân hội', sub: 'Sân múa & lễ hội làng', text: 'Khoảng sân rộng mở bao quanh Nhà Gươl, nơi diễn ra điệu múa tân tung da dá, nhịp trống chiêng và các buổi sum họp.', axis: 'Nhịp điệu cộng đồng & lễ hội mùa màng', featName: 'Trống Cơ Tu', featImg: artifacts[1].img },
+      { roman: 'IV', zone: 'Vùng không gian IV', title: 'Vành đai nhà sàn & hiên thủ công', sub: 'Đan gùi, dệt thổ cẩm & đời sống', text: 'Các nếp nhà sàn quây quần bên hiên dệt vải, đan mây tre, lưu giữ sự khéo léo và nếp sống gia đình bình dị.', axis: 'Bàn tay thủ công & tri thức bản địa', featName: 'Gùi Ba-hieng', featImg: artifacts[4].img },
+      { roman: 'V', zone: 'Vùng không gian V', title: 'Vành đai rừng thiêng & suối đầu nguồn', sub: 'Rừng nguyên sinh Tây Giang', text: 'Vành đai rừng già và nguồn nước suối bao bọc buôn làng, giữ gìn hệ sinh thái và sự tôn kính thiên nhiên của người Cơ Tu.', axis: 'Rừng thiêng che chở & cân bằng sinh thái', featName: 'Áo nam thổ cẩm', featImg: artifacts[3].img }
+    ];
+
+    function setRing(idx) {
+      const r = ringsData[idx];
+      document.querySelectorAll('.ring-circle').forEach(el => el.classList.toggle('active', Number(el.dataset.ring) === idx));
+      document.querySelectorAll('#ringBtns .filter-pill').forEach(el => el.classList.toggle('active', Number(el.dataset.ring) === idx));
+      document.getElementById('ringRoman').textContent = r.roman;
+      document.getElementById('ringZoneTag').textContent = r.zone;
+      document.getElementById('ringHeading').textContent = r.title;
+      document.getElementById('ringSub').textContent = r.sub;
+      document.getElementById('ringText').textContent = r.text;
+      document.getElementById('ringAxisNote').innerHTML = `<i class="ri-leaf-line"></i> ${r.axis}`;
+      document.getElementById('ringFeatName').textContent = r.featName;
+      const featImg = document.getElementById('ringFeatImg');
+      featImg.onerror = () => { featImg.src = makeFallbackSvg(r.featName); };
+      featImg.src = r.featImg;
+    }
+    document.querySelectorAll('.ring-circle, #ringBtns .filter-pill').forEach(el => {
+      el.addEventListener('click', () => setRing(Number(el.dataset.ring)));
+    });
+    setRing(0);
+
+    // Bộ sưu tập bento
+    const bento = document.getElementById('collectionBento');
+    const bentoItems = [
+      { idx: 0, hero: true, loc: 'Sân trung tâm bảo tàng', desc: 'Trái tim của buôn làng Cơ Tu, nơi hội họp, sinh hoạt cộng đồng và lưu giữ những giá trị tinh thần thiêng liêng nhất.' },
+      { idx: 1, hero: false, loc: 'Không gian trưng bày số 02', desc: '' },
+      { idx: 4, hero: false, loc: 'Không gian trưng bày số 03', desc: '' },
+      { idx: 2, hero: false, loc: 'Không gian trưng bày số 02', desc: '' },
+      { idx: 3, hero: false, loc: 'Không gian trưng bày số 04', desc: '' }
+    ];
+    bentoItems.forEach(item => {
+      const a = artifacts[item.idx];
+      const div = document.createElement('div');
+      div.className = 'bento-card' + (item.hero ? ' bento-hero' : '');
+      div.innerHTML = `
+        <img src="${a.img}" alt="${a.title}" onerror="this.src='${makeFallbackSvg(a.title)}'" />
+        <span class="badge" style="position:absolute; right:0.75rem; top:0.75rem; z-index:3; background:rgba(9,12,9,0.85);"><i class="ri-box-3-line"></i> 3D</span>
+        <div class="bento-overlay">
+          ${!item.hero ? `<span class="font-label" style="font-size:9px; color:var(--primary-300);">${a.cat}</span>` : ''}
+          <h3 class="font-heading" style="margin:0.2rem 0 0; font-size:${item.hero ? '24px' : '17px'};">${a.title}</h3>
+          <div class="font-heading" style="font-size:11px; font-style:italic; color:var(--fg-300);">${a.sub}</div>
+          ${item.desc ? `<p style="margin:0.5rem 0 0; font-size:12px; line-height:1.55; color:var(--fg-200);">${item.desc}</p>` : ''}
+          <div style="margin-top:0.75rem; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
+            <span style="color:var(--fg-400);">${item.loc}</span>
+            <a href="#nhom-3d" onclick="selectGroupArtifact(${item.idx})" style="color:var(--primary-300); font-weight:600; text-decoration:none;">Chiêm ngưỡng 3D ↗</a>
+          </div>
+        </div>
+      `;
+      bento.appendChild(div);
+    });
+
+    // Nhóm hiện vật 3D & thuyết minh
+    let activeGroup = 'all', currentDetailIdx = 0, currentVoiceLang = 'vi', grpRotY = 2, grpRotX = 3, grpDrag = false, grpSX = 0;
+    const groupRotatable = document.getElementById('groupRotatable');
+
+    function updateVoicePanel() {
+      const a = artifacts[currentDetailIdx];
+      const el = document.getElementById('voiceScript');
+      const titleEl = document.getElementById('voiceTitle');
+      if (currentVoiceLang === 'vi') {
+        titleEl.innerHTML = `Tiếng Việt <span style="font-weight:400; color:var(--primary-300);">Sẵn sàng</span>`;
+        el.textContent = a.scriptVi;
+      } else if (currentVoiceLang === 'en') {
+        titleEl.innerHTML = `English <span style="font-weight:400; color:var(--primary-300);">Ready</span>`;
+        el.textContent = a.scriptEn;
+      } else {
+        titleEl.innerHTML = `Tiếng Cơ Tu <span style="font-weight:400; color:var(--primary-300);">Sẵn sàng</span>`;
+        el.textContent = a.scriptCt;
+      }
+    }
+
+    function selectGroupArtifact(idx) {
+      currentDetailIdx = idx;
+      const a = artifacts[idx];
+      const gImg = document.getElementById('groupImg');
+      gImg.onerror = () => { gImg.src = makeFallbackSvg(a.title); };
+      gImg.src = a.img;
+      document.getElementById('groupCatLabel').textContent = a.cat;
+      document.getElementById('groupTitle').textContent = a.title;
+      document.getElementById('groupSub').textContent = a.sub;
+
+      document.getElementById('detailCatBadge').textContent = a.cat;
+      document.getElementById('detailEraBadge').textContent = a.era;
+      document.getElementById('detailName').textContent = a.title;
+      document.getElementById('detailEn').textContent = a.sub;
+      document.getElementById('detailSummary').textContent = a.summary;
+      document.getElementById('detailMat').textContent = a.mat;
+      document.getElementById('detailSize').textContent = a.size;
+      document.getElementById('detailEra').textContent = a.era;
+      document.getElementById('detailLoc').textContent = a.loc;
+
+      document.querySelectorAll('#groupItemSelector .filter-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.aidx) === idx));
+      updateVoicePanel();
+    }
+
+    function renderGroupSelector() {
+      const wrap = document.getElementById('groupItemSelector');
+      wrap.innerHTML = '';
+      const filtered = artifacts.map((a, i) => ({ a, i })).filter(({ a }) => activeGroup === 'all' || a.cat === activeGroup);
+      filtered.forEach(({ a, i }) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter-pill' + (i === currentDetailIdx ? ' active' : '');
+        b.dataset.aidx = i;
+        b.textContent = a.title;
+        b.addEventListener('click', () => selectGroupArtifact(i));
+        wrap.appendChild(b);
+      });
+      if (filtered.length && !filtered.some(x => x.i === currentDetailIdx)) {
+        selectGroupArtifact(filtered[0].i);
+      }
+    }
+
+    document.querySelectorAll('#groupTabs .filter-pill').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#groupTabs .filter-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeGroup = b.dataset.group;
+        renderGroupSelector();
+      });
+    });
+
+    document.querySelectorAll('#voiceLangBtns .filter-pill').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#voiceLangBtns .filter-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        currentVoiceLang = b.dataset.vlang;
+        updateVoicePanel();
+      });
+    });
+
+    document.getElementById('playNarrationBtn').addEventListener('click', () => {
+      const txt = document.getElementById('voiceScript').textContent;
+      speakText(txt, currentVoiceLang === 'en' ? 'en-US' : 'vi-VN');
+    });
+
+    function applyGrpRot() { groupRotatable.style.transform = `rotateY(${grpRotY}deg) rotateX(${grpRotX}deg)`; }
+    document.getElementById('groupStage').addEventListener('mousedown', e => { grpDrag = true; grpSX = e.clientX; });
+    window.addEventListener('mouseup', () => { grpDrag = false; });
+    window.addEventListener('mousemove', e => { if (!grpDrag) return; grpRotY += (e.clientX - grpSX) * 0.35; grpSX = e.clientX; applyGrpRot(); });
+    document.getElementById('grpLeft').addEventListener('click', () => { grpRotY -= 18; applyGrpRot(); });
+    document.getElementById('grpRight').addEventListener('click', () => { grpRotY += 18; applyGrpRot(); });
+    document.getElementById('grpReset').addEventListener('click', () => { grpRotY = 2; grpRotX = 3; applyGrpRot(); });
+
+    renderGroupSelector();
+    selectGroupArtifact(0);
+
+    // Học liệu song ngữ
+    const glossary = [
+      { term: 'Communal house', ipa: "/kə'mjuː.nəl haʊs/", vi: 'Nhà chung của buôn làng – Nhà Gươl', quote: '"Villagers gather at the communal house to discuss important affairs."' },
+      { term: 'Percussion instrument', ipa: "/pə'kʌʃ.ən 'ɪn.strə.mənt/", vi: 'Nhạc cụ bộ gõ – trống, chiêng, cồng', quote: '"The drum is an essential percussion instrument in mountain rituals."' },
+      { term: 'Rattan weaving', ipa: "/ræt.æn 'wiː.vɪŋ/", vi: 'Nghề đan mây – gùi, giỏ, nong nia', quote: '"Rattan weaving is an ancestral skill passed down to young men."' },
+      { term: 'Bronze gong', ipa: "/brɒnz ɡɒŋ/", vi: 'Chiêng đồng – báu vật của mỗi gia đình', quote: '"The resonant sound of the bronze gong echoed across the mountain valley."' },
+      { term: 'Brocade', ipa: "/brəʊ'keɪd/", vi: 'Thổ cẩm – vải dệt hoa văn của người Cơ Tu', quote: '"A brocade panel takes months to weave, with every bead sewn by hand."' },
+      { term: 'Ritual pillar', ipa: "/'rɪtʃ.u.əl 'pɪl.ər/", vi: 'Cột tế T’kơơr – trục thiêng giữa sân làng', quote: '"The ritual pillar stands in the courtyard where offerings are made to the spirits."' }
+    ];
+    const glossGrid = document.getElementById('glossaryGrid');
+    glossary.forEach(g => {
+      const d = document.createElement('div');
+      d.className = 'card-surface';
+      d.style.padding = '0.95rem';
+      d.style.cursor = 'pointer';
+      d.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div>
+            <div class="font-heading" style="font-size:14px; font-weight:600;">${g.term}</div>
+            <div style="font-size:10.5px; color:var(--fg-400);">${g.ipa}</div>
+          </div>
+          <i class="ri-volume-up-line" style="color:var(--fg-400);"></i>
+        </div>
+        <div style="margin-top:0.5rem; font-size:11.5px; font-weight:600; color:var(--primary-300);">${g.vi}</div>
+        <p style="margin:0.35rem 0 0; font-size:11px; font-style:italic; color:var(--fg-300);">${g.quote}</p>
+      `;
+      d.addEventListener('click', () => speakText(`${g.term}. ${g.quote}`, 'en-US'));
+      glossGrid.appendChild(d);
+    });
+    document.getElementById('speakAllTermsBtn').addEventListener('click', () => {
+      speakText(glossary.map(x => x.term).join(', '), 'en-US');
+    });
+
+    // Đánh giá cộng đồng & dải phản hồi
+    const reviews = [
+      { name: 'Nguyễn Thu Hà', role: 'Giáo viên lịch sử · Đà Nẵng', tag: 'Thuyết minh 3 ngôn ngữ', date: '12/03/2026', text: 'Mình mở phần xoay hiện vật cho học sinh xem rồi bật lời kể tiếng Việt, cả lớp nghe chăm chú suốt ba mươi phút. Điều mình thích nhất là chất liệu và niên đại được ghi rõ nên dạy học rất thuận.' },
+      { name: 'Nguyễn Thị Thanh Thanh', role: 'Nghệ nhân dệt thổ cẩm · Tây Giang', tag: 'Thổ cẩm', date: '05/03/2026', text: 'Tôi xem kỹ phần trang phục, thấy hoa văn dệt được giải thích bằng tiếng Cơ Tu bên cạnh tiếng Việt nên rất mừng. Mong bảo tàng thêm nhiều mẫu gùi đan của các thôn khác.' },
+      { name: 'Trần Quốc Bảo', role: 'Nhiếp ảnh gia du lịch · Hà Nội', tag: 'Trải nghiệm tổng thể', date: '27/02/2026', text: 'Mình mở trên điện thoại giữa đường đèo lên A Tiêng mà màu sắc vẫn rõ, chữ không chìm vào nền. Phần bản đồ và chỉ đường ghi rất thực tế, đúng đường tỉnh lộ 604.' },
+      { name: 'Lê Minh Phương', role: 'Sinh viên nhân học · Huế', tag: 'Nhà Gươl', date: '21/02/2026', text: 'Mong có thêm niên đại chính xác và tư liệu ảnh cũ của Nhà Gươl. Còn lại phần tóm tắt tiếng Anh viết tốt, mình đã dùng lại để giới thiệu với nhóm bạn nước ngoài.' },
+      { name: 'Hoàng Anh Tuấn', role: 'Trưởng đoàn thiện nguyện · Quảng Nam', tag: 'Trải nghiệm tổng thể', date: '14/02/2026', text: 'Gửi lời nhắn buổi sáng, đầu giờ chiều đã nhận phản hồi và lịch hẹn hướng dẫn viên bản địa. Đoàn mình đi hai xe, có chỗ đỗ ngay bãi trước bảo tàng.' },
+      { name: 'Châu Mỹ Duyên', role: 'Du khách · TP. Hồ Chí Minh', tag: 'Thổ cẩm', date: '08/02/2026', text: 'Lớp nhuộm chàm kéo dài khoảng chín mươi phút, mình tự làm một khăn nhỏ mang về. Giá trị nhất là nghe chị nghệ nhân kể vì sao người Cơ Tu chọn cây chàm trồng sau nhà.' }
+    ];
+
+    const marqueeTrack = document.getElementById('marqueeTrack');
+    [...reviews, ...reviews].forEach(r => {
+      const m = document.createElement('div');
+      m.className = 'card-surface';
+      m.style.width = '290px';
+      m.style.flexShrink = '0';
+      m.style.padding = '0.9rem';
+      m.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+          <div style="display:flex; align-items:center; gap:0.55rem;">
+            <span style="width:2rem;height:2rem;border-radius:99px;background:rgba(213,153,36,0.16);color:var(--primary-300);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${r.name[0]}</span>
+            <div>
+              <div style="font-size:12px; font-weight:700;">${r.name}</div>
+              <div style="font-size:10px; color:var(--fg-400);">${r.role}</div>
+            </div>
+          </div>
+          <span style="color:var(--primary-300); font-size:11px;">★★★★★</span>
+        </div>
+        <p style="margin:0.65rem 0; font-size:11.5px; line-height:1.5; color:var(--fg-200); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">"${r.text}"</p>
+        <div class="font-label" style="font-size:9px; color:var(--primary-300);">${r.tag}</div>
+      `;
+      marqueeTrack.appendChild(m);
+    });
+
+    let activeReviewFilter = 'all';
+    function renderReviews() {
+      const grid = document.getElementById('reviewGrid');
+      grid.innerHTML = '';
+      const list = reviews.filter(r => activeReviewFilter === 'all' || r.tag === activeReviewFilter);
+      document.getElementById('reviewCountLabel').textContent = `Hiển thị ${list.length} / ${reviews.length}`;
+      list.forEach(r => {
+        const c = document.createElement('div');
+        c.className = 'card-surface';
+        c.style.padding = '1.15rem';
+        c.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div style="display:flex; align-items:center; gap:0.6rem;">
+              <span style="width:2.1rem;height:2.1rem;border-radius:99px;background:rgba(213,153,36,0.16);color:var(--primary-300);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${r.name[0]}</span>
+              <div>
+                <div style="font-size:13px; font-weight:700;">${r.name}</div>
+                <div style="font-size:10.5px; color:var(--fg-400);">${r.role}</div>
+              </div>
+            </div>
+            <span style="color:var(--primary-300); font-size:12px;">★★★★★</span>
+          </div>
+          <p style="margin:0.8rem 0 1rem; font-size:12px; line-height:1.65; color:var(--fg-200);">“${r.text}”</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:var(--fg-400);">
+            <span class="font-label" style="color:var(--primary-300);">${r.tag}</span>
+            <span>${r.date}</span>
+          </div>
+        `;
+        grid.appendChild(c);
+      });
+    }
+    document.querySelectorAll('#reviewFilters .filter-pill').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#reviewFilters .filter-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        activeReviewFilter = b.dataset.rfilter;
+        renderReviews();
+      });
+    });
+    renderReviews();
+
+    // Form góp ý
+    const fbContent = document.getElementById('fbContent');
+    fbContent.addEventListener('input', () => {
+      document.getElementById('fbCharCount').textContent = fbContent.value.length;
+    });
+    document.getElementById('feedbackForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fbName').value.trim();
+      const ch = document.getElementById('fbChannel').value;
+      const txt = fbContent.value.trim();
+      if (!name || !txt) return;
+      reviews.unshift({
+        name,
+        role: `${ch} · Cộng đồng`,
+        tag: 'Trải nghiệm tổng thể',
+        date: 'Hôm nay',
+        text: txt
+      });
+      activeReviewFilter = 'all';
+      document.querySelectorAll('#reviewFilters .filter-pill').forEach((x, i) => x.classList.toggle('active', i === 0));
+      renderReviews();
+      document.getElementById('fbSuccess').style.display = 'block';
+      e.target.reset();
+      document.getElementById('fbCharCount').textContent = '0';
+    });
+
+    // Scroll reveal
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('is-visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+<!-- BỘ HIỆU ỨNG BẢO TÀNG SỐ BỔ SUNG -->
+<style>
+  .museum-progress-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 70;
+    background: rgba(255, 255, 255, 0.04);
+    pointer-events: none;
+  }
+  .museum-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2a6848, #e7b042, #f5c96b);
+    box-shadow: 0 0 10px rgba(231, 176, 66, 0.55);
+    transition: width 0.08s linear;
+  }
+
+  .museum-spotlight {
+    position: fixed;
+    width: 420px;
+    height: 420px;
+    border-radius: 9999px;
+    pointer-events: none;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(231, 176, 66, 0.075) 0%, rgba(42, 104, 72, 0.04) 40%, transparent 70%);
+    filter: blur(8px);
+    transition: opacity 0.25s ease;
+  }
+
+  .tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+    transition: transform 0.22s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tilt-card:hover {
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 201, 107, 0.18);
+  }
+
+  .audio-wave {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 12px;
+    vertical-align: middle;
+    margin-left: 4px;
+  }
+  .audio-wave span {
+    width: 2.5px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--primary-300);
+    opacity: 0.45;
+  }
+  .is-speaking .audio-wave span {
+    opacity: 1;
+    animation: wavePulse 0.7s ease-in-out infinite;
+  }
+  .is-speaking .audio-wave span:nth-child(2) { animation-delay: 0.15s; height: 10px; }
+  .is-speaking .audio-wave span:nth-child(3) { animation-delay: 0.3s; height: 7px; }
+
+  @keyframes wavePulse {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1.25); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .museum-spotlight,
+    .tilt-card,
+    .float-3d,
+    .sheen,
+    .marquee-track {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<div class="museum-progress-wrap" aria-hidden="true">
+  <div class="museum-progress-bar" id="museumProgressBar"></div>
+</div>
+<div class="museum-spotlight" id="museumSpotlight" aria-hidden="true"></div>
+
+<script>
+  (function () {
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. Thanh tiến trình cuộn trang
+    const progressBar = document.getElementById('museumProgressBar');
+    function updateProgress() {
+      if (!progressBar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(2) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    // 2. Spotlight nhẹ theo chuột trên màn hình lớn
+    const spotlight = document.getElementById('museumSpotlight');
+    if (spotlight && !prefersReduced && window.innerWidth >= 1024) {
+      let targetX = window.innerWidth / 2;
+      let targetY = window.innerHeight / 3;
+      let curX = targetX;
+      let curY = targetY;
+
+      window.addEventListener('mousemove', (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      }, { passive: true });
+
+      function animateSpot() {
+        curX += (targetX - curX) * 0.12;
+        curY += (targetY - curY) * 0.12;
+        spotlight.style.left = curX + 'px';
+        spotlight.style.top = curY + 'px';
+        requestAnimationFrame(animateSpot);
+      }
+      requestAnimationFrame(animateSpot);
+    } else if (spotlight) {
+      spotlight.style.display = 'none';
+    }
+
+    // 3. Nghiêng 3D nhẹ khi rê chuột trên các thẻ trưng bày
+    if (!prefersReduced) {
+      document.querySelectorAll('.card-surface, .bento-card').forEach((card) => {
+        card.classList.add('tilt-card');
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width - 0.5;
+          const py = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotY = px * 5;
+          const rotX = -py * 5;
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // 4. Hiệu ứng sóng âm khi bấm phát thuyết minh
+    const playBtn = document.getElementById('playNarrationBtn');
+    const heroSpeak = document.getElementById('heroSpeakBtn');
+    [playBtn, heroSpeak].forEach((btn) => {
+      if (!btn) return;
+      const wave = document.createElement('span');
+      wave.className = 'audio-wave';
+      wave.innerHTML = '<span></span><span></span><span></span>';
+      btn.appendChild(wave);
+      btn.addEventListener('click', () => {
+        btn.classList.add('is-speaking');
+        setTimeout(() => btn.classList.remove('is-speaking'), 4500);
+      });
+    });
+  })();
+</script>
+  <audio id="bgMusic" src="nhac-nen.mp3" loop preload="metadata"></audio>
+<script>
+  (function () {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('bgmToggleBtn');
+    const icon = document.getElementById('bgmIcon');
+    const label = document.getElementById('bgmLabel');
+    if (!audio || !btn) return;
+
+    const NORMAL_VOL = 0.32;
+    const DUCK_VOL = 0.07;
+    let isPlaying = false;
+    let isDucked = false;
+
+    audio.volume = NORMAL_VOL;
+
+    function syncUi() {
+      if (isPlaying) {
+        icon.className = isDucked ? 'ri-volume-down-line' : 'ri-volume-up-line';
+        label.textContent = 'Đang phát';
+        btn.style.borderColor = 'rgba(245, 201, 107, 0.6)';
+        btn.style.color = 'var(--primary-300)';
+      } else {
+        icon.className = 'ri-volume-mute-line';
+        label.textContent = 'Nhạc nền';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    async function toggleMusic() {
+      try {
+        if (!isPlaying) {
+          await audio.play();
+          isPlaying = true;
+        } else {
+          audio.pause();
+          isPlaying = false;
+        }
+        syncUi();
+      } catch (err) {
+        console.warn('Không thể phát nhạc nền:', err);
+      }
+    }
+
+    // Hạ âm lượng nhạc nền khi thuyết minh đang đọc
+    window.setBgmDuck = function (duck) {
+      isDucked = Boolean(duck);
+      audio.volume = isDucked ? DUCK_VOL : NORMAL_VOL;
+      syncUi();
+    };
+
+    btn.addEventListener('click', toggleMusic);
+
+    // Tự khởi động nhẹ nhàng ở tương tác chạm/nhấp đầu tiên nếu muốn
+    const startOnFirstInteract = async () => {
+      if (isPlaying) return;
+      try {
+        await audio.play();
+        isPlaying = true;
+        syncUi();
+      } catch (_) {}
+      document.removeEventListener('pointerdown', startOnFirstInteract);
+    };
+    document.addEventListener('pointerdown', startOnFirstInteract, { once: true });
+  })();
+</script>
+</body>
+</html>

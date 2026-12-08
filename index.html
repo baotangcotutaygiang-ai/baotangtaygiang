@@ -1588,21 +1588,52 @@
     });
   })();
 </script>
-  <audio id="bgMusic" src="nhac-nen.mp3" loop preload="metadata"></audio>
+  // nhạc nền
+  <audio id="bgMusic" preload="metadata"></audio>
 <script>
   (function () {
+    const PLAYLIST = [
+      'audio/track1.mp3',
+      'audio/track2.mp3',
+      'audio/track3.mp3'
+      'audio/track4.mp3'
+      'audio/track5.mp3'
+    ];
+
     const audio = document.getElementById('bgMusic');
     const btn = document.getElementById('bgmToggleBtn');
     const icon = document.getElementById('bgmIcon');
     const label = document.getElementById('bgmLabel');
-    if (!audio || !btn) return;
+    if (!audio || !btn || PLAYLIST.length === 0) return;
 
     const NORMAL_VOL = 0.32;
     const DUCK_VOL = 0.07;
     let isPlaying = false;
     let isDucked = false;
+    let lastIndex = -1;
 
     audio.volume = NORMAL_VOL;
+
+    function pickRandomTrack() {
+      if (PLAYLIST.length === 1) return PLAYLIST[0];
+      let idx = Math.floor(Math.random() * PLAYLIST.length);
+      if (idx === lastIndex) {
+        idx = (idx + 1) % PLAYLIST.length;
+      }
+      lastIndex = idx;
+      return PLAYLIST[idx];
+    }
+
+    function loadRandomTrack(autoPlay) {
+      audio.src = pickRandomTrack();
+      audio.load();
+      if (autoPlay) {
+        audio.play().then(() => {
+          isPlaying = true;
+          syncUi();
+        }).catch(() => {});
+      }
+    }
 
     function syncUi() {
       if (isPlaying) {
@@ -1621,6 +1652,9 @@
     async function toggleMusic() {
       try {
         if (!isPlaying) {
+          if (!audio.getAttribute('src')) {
+            audio.src = pickRandomTrack();
+          }
           await audio.play();
           isPlaying = true;
         } else {
@@ -1633,7 +1667,13 @@
       }
     }
 
-    // Hạ âm lượng nhạc nền khi thuyết minh đang đọc
+    // Hết bài hiện tại thì tự chọn ngẫu nhiên bài khác để phát tiếp
+    audio.addEventListener('ended', function () {
+      if (isPlaying) {
+        loadRandomTrack(true);
+      }
+    });
+
     window.setBgmDuck = function (duck) {
       isDucked = Boolean(duck);
       audio.volume = isDucked ? DUCK_VOL : NORMAL_VOL;
@@ -1642,7 +1682,9 @@
 
     btn.addEventListener('click', toggleMusic);
 
-    // Tự khởi động nhẹ nhàng ở tương tác chạm/nhấp đầu tiên nếu muốn
+    // Chọn sẵn 1 bài ngẫu nhiên khi mở trang và tự phát ở tương tác đầu tiên
+    audio.src = pickRandomTrack();
+
     const startOnFirstInteract = async () => {
       if (isPlaying) return;
       try {

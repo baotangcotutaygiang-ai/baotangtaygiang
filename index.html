@@ -1121,14 +1121,14 @@
     document.getElementById('heroRight').addEventListener('click', () => { heroRotY += 18; applyHeroRot(); });
     document.getElementById('heroReset').addEventListener('click', () => { heroRotY = 3; heroRotX = 4; applyHeroRot(); });
 
-    function speakText(txt, lang = 'vi-VN') {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(txt);
-        u.lang = lang;
-        window.speechSynthesis.speak(u);
-      }
-    }
+    //function speakText(txt, lang = 'vi-VN') {
+      //if ('speechSynthesis' in window) {
+        //window.speechSynthesis.cancel();
+        //const u = new SpeechSynthesisUtterance(txt);
+       // u.lang = lang;
+       // window.speechSynthesis.speak(u);
+      //}
+   // }
     document.getElementById('heroSpeakBtn').addEventListener('click', () => {
       const a = artifacts[heroIdx];
       speakText(a.title + '. ' + a.scriptVi, 'vi-VN');

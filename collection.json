@@ -1,0 +1,62 @@
+[
+  {
+    "id": "guol",
+    "featured": true,
+    "cat": "Kiến trúc",
+    "title": "Nhà Gươl truyền thống",
+    "sub": "Guol Communal House",
+    "loc": "Sân trung tâm bảo tàng",
+    "desc": "Trái tim của buôn làng Cơ Tu, nơi hội họp, sinh hoạt cộng đồng và lưu giữ những giá trị tinh thần thiêng liêng nhất.",
+    "img": "https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20Guol%20communal%20longhouse%20with%20tall%20thatched%20saddle%20shaped%20roof%20and%20carved%20wooden%20pillars%2C%20museum%20display%20photography%2C%20dark%20deep%20forest%20green%20background%2C%20warm%20amber%20museum%20spotlight%2C%20editorial%20high%20detail%2C%20cinematic%20soft%20shadow&width=1200&height=900&seq=cotu-guol-house&orientation=landscape"
+  },
+  {
+    "id": "drum",
+    "featured": true,
+    "cat": "Nhạc cụ",
+    "title": "Trống Cơ Tu",
+    "sub": "Co Tu Ceremonial Drum",
+    "loc": "Không gian trưng bày số 02",
+    "desc": "Nhạc cụ gõ bằng gỗ nguyên khối và da trâu căng chốt tre dùng trong các lễ hội mừng lúa mới và điệu múa tân tung da dá.",
+    "img": "https://readdy.ai/api/search-image?query=Traditional%20Co%20Tu%20ceremonial%20wooden%20drum%20with%20stretched%20buffalo%20hide%20and%20bamboo%20pegs%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20golden%20museum%20lighting%2C%20fine%20wood%20texture%20detail%2C%20editorial%20artifact%20photography&width=1200&height=900&seq=cotu-drum-artifact&orientation=landscape"
+  },
+  {
+    "id": "basket",
+    "featured": true,
+    "cat": "Đan lát",
+    "title": "Gùi Ba-hieng",
+    "sub": "Ba-hieng Carrying Basket",
+    "loc": "Không gian trưng bày số 03",
+    "desc": "Chiếc gùi đan mây tre ba ngăn nổi tiếng của vùng Ba-hieng, gắn liền với lao động nương rẫy của người đàn ông Cơ Tu.",
+    "img": "https://readdy.ai/api/search-image?query=Traditional%20handwoven%20rattan%20three%20compartment%20carrying%20basket%20with%20shoulder%20straps%2C%20Co%20Tu%20ethnic%20craft%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20spotlight%2C%20editorial%20artifact%20photography%20high%20detail&width=1200&height=900&seq=cotu-bahieng-basket&orientation=landscape"
+  },
+  {
+    "id": "gong",
+    "featured": true,
+    "cat": "Nhạc cụ",
+    "title": "Chiêng đồng Cơ Tu",
+    "sub": "Sacred Bronze Gong",
+    "loc": "Không gian trưng bày số 02",
+    "desc": "Chiêng đồng cổ chạm khắc hoa văn đồng tâm, báu vật linh thiêng trong các nghi lễ của cộng đồng Tây Giang.",
+    "img": "https://readdy.ai/api/search-image?query=Antique%20bronze%20gong%20with%20central%20boss%20and%20concentric%20engraved%20patterns%2C%20patina%20surface%2C%20dark%20deep%20green%20museum%20backdrop%2C%20warm%20amber%20museum%20lighting%2C%20editorial%20artifact%20photography%2C%20high%20detail&width=1200&height=900&seq=cotu-bronze-gong&orientation=landscape"
+  },
+  {
+    "id": "cloth",
+    "featured": true,
+    "cat": "Trang phục",
+    "title": "Áo nam thổ cẩm",
+    "sub": "Men’s Brocade Tunic",
+    "loc": "Không gian trưng bày số 04",
+    "desc": "Trang phục dệt tay nhuộm chàm sẫm kết hợp đính hạt cườm trắng tinh xảo của đồng bào Cơ Tu.",
+    "img": "https://readdy.ai/api/search-image?query=Co%20Tu%20ethnic%20men%20brocade%20tunic%20with%20white%20beadwork%20bands%20on%20dark%20indigo%20handwoven%20fabric%2C%20museum%20textile%20display%2C%20dark%20deep%20green%20backdrop%2C%20warm%20golden%20lighting%2C%20editorial%20detail%20photography&width=1200&height=900&seq=cotu-men-brocade&orientation=landscape"
+  },
+    {
+    "id": "cay",
+    "featured": true,
+    "cat": "công cụ",
+    "title": "Điệu múa Tân tung da dá",
+    "sub": "Traditional Co Tu Dance",
+    "loc": "Sân Nhà Gươl Tây Giang",
+    "desc": "Vũ điệu truyền thống dâng trời đất trong các dịp lễ hội lớn của đồng bào Cơ Tu.",
+    "img": "cay.png"
+  }
+]

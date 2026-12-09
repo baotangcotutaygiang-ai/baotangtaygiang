@@ -21,11 +21,19 @@
       background: var(--bg-100);
     }
     .home-random-banner img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
-      transition: opacity 0.4s ease;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+    .home-random-banner img.is-active {
+      opacity: 1;
     }
 
     :root {
@@ -89,16 +97,6 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
       animation: sheenSweep 5.5s ease-in-out infinite;
     }
-
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex; gap: 1rem; width: max-content;
-      animation: marqueeScroll 32s linear infinite;
-    }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
     .reveal {
       opacity: 0; transform: translateY(18px);
@@ -748,12 +746,7 @@
             <div style="font-size:11px; color:var(--fg-400);">Lan toả bản sắc Trường Sơn</div>
           </div>
         </div>
-          <div class="reveal" style="margin-top:1.75rem;">
-          
-          <div class="marquee-wrap" style="overflow:hidden;">
-            <div class="marquee-track" id="marqueeTrack"></div>
-          </div>
-        </div>
+
         <div class="reveal" style="margin-top:2rem;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;" id="reviewFilters">
             <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
@@ -853,7 +846,8 @@
     <section aria-label="Banner trình chiếu" style="padding:2rem 0; border-bottom:1px solid rgba(37,51,39,0.6);">
       <div class="wrap">
         <div id="homeBannerSlideshow" class="home-random-banner">
-          <img id="homeBannerImg" alt="" />
+          <img id="homeBannerImgA" class="is-active" alt="" />
+          <img id="homeBannerImgB" alt="" />
         </div>
       </div>
     </section>
@@ -927,7 +921,7 @@
               </div>
               <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
                 <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-phone-line" style="color:var(--primary-300);"></i> Điện thoại</div>
-                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);"></div>
+                <div style="margin-top:0.35rem; font-size:12px; color:var(--fg-200);">0976 988 605</div>
               </div>
               <div style="border-radius:0.75rem; border:1px solid rgba(37,51,39,0.75); background:rgba(9,12,9,0.65); padding:0.9rem;">
                 <div class="font-label" style="font-size:9px; color:var(--fg-400);"><i class="ri-translate-2" style="color:var(--primary-300);"></i> Thuyết minh</div>
@@ -996,7 +990,7 @@
           <div class="font-label" style="font-size:10px; color:var(--primary-300); margin-bottom:0.75rem;">Liên hệ</div>
           <ul style="list-style:none; margin:0; padding:0; font-size:12px; line-height:1.9; color:var(--fg-300);">
             <li><i class="ri-map-pin-line" style="color:var(--primary-300);"></i> Thôn Agrồng, xã Tây Giang, thành phố Đà Nẵng</li>
-            <li><i class="ri-phone-line" style="color:var(--primary-300);"></i> </li>
+            <li><i class="ri-phone-line" style="color:var(--primary-300);"></i> 0976 988 605</li>
             <li><i class="ri-mail-line" style="color:var(--primary-300);"></i> lienhe@baotangcotu.vn</li>
           </ul>
         </div>
@@ -1338,39 +1332,15 @@
       speakText(glossary.map(x => x.term).join(', '), 'en-US');
     });
 
-    // Đánh giá cộng đồng & dải phản hồi
+    // Đánh giá cộng đồng
     const reviews = [
       { name: 'Nguyễn Thu Hà', role: 'Giáo viên lịch sử · Đà Nẵng', tag: 'Thuyết minh 3 ngôn ngữ', date: '12/03/2026', text: 'Mình mở phần xoay hiện vật cho học sinh xem rồi bật lời kể tiếng Việt, cả lớp nghe chăm chú suốt ba mươi phút. Điều mình thích nhất là chất liệu và niên đại được ghi rõ nên dạy học rất thuận.' },
-      { name: 'Alăng Thị Đhướt', role: 'Nghệ nhân dệt thổ cẩm · Tây Giang', tag: 'Thổ cẩm', date: '05/03/2026', text: 'Tôi xem kỹ phần trang phục, thấy hoa văn dệt được giải thích bằng tiếng Cơ Tu bên cạnh tiếng Việt nên rất mừng. Mong bảo tàng thêm nhiều mẫu gùi đan của các thôn khác.' },
+      { name: 'Nguyễn Thị Thanh Thanh', role: 'Nghệ nhân dệt thổ cẩm · Tây Giang', tag: 'Thổ cẩm', date: '05/03/2026', text: 'Tôi xem kỹ phần trang phục, thấy hoa văn dệt được giải thích bằng tiếng Cơ Tu bên cạnh tiếng Việt nên rất mừng. Mong bảo tàng thêm nhiều mẫu gùi đan của các thôn khác.' },
       { name: 'Trần Quốc Bảo', role: 'Nhiếp ảnh gia du lịch · Hà Nội', tag: 'Trải nghiệm tổng thể', date: '27/02/2026', text: 'Mình mở trên điện thoại giữa đường đèo lên A Tiêng mà màu sắc vẫn rõ, chữ không chìm vào nền. Phần bản đồ và chỉ đường ghi rất thực tế, đúng đường tỉnh lộ 604.' },
       { name: 'Lê Minh Phương', role: 'Sinh viên nhân học · Huế', tag: 'Nhà Gươl', date: '21/02/2026', text: 'Mong có thêm niên đại chính xác và tư liệu ảnh cũ của Nhà Gươl. Còn lại phần tóm tắt tiếng Anh viết tốt, mình đã dùng lại để giới thiệu với nhóm bạn nước ngoài.' },
       { name: 'Hoàng Anh Tuấn', role: 'Trưởng đoàn thiện nguyện · Quảng Nam', tag: 'Trải nghiệm tổng thể', date: '14/02/2026', text: 'Gửi lời nhắn buổi sáng, đầu giờ chiều đã nhận phản hồi và lịch hẹn hướng dẫn viên bản địa. Đoàn mình đi hai xe, có chỗ đỗ ngay bãi trước bảo tàng.' },
       { name: 'Châu Mỹ Duyên', role: 'Du khách · TP. Hồ Chí Minh', tag: 'Thổ cẩm', date: '08/02/2026', text: 'Lớp nhuộm chàm kéo dài khoảng chín mươi phút, mình tự làm một khăn nhỏ mang về. Giá trị nhất là nghe chị nghệ nhân kể vì sao người Cơ Tu chọn cây chàm trồng sau nhà.' }
     ];
-
-    const marqueeTrack = document.getElementById('marqueeTrack');
-    [...reviews, ...reviews].forEach(r => {
-      const m = document.createElement('div');
-      m.className = 'card-surface';
-      m.style.width = '290px';
-      m.style.flexShrink = '0';
-      m.style.padding = '0.9rem';
-      m.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
-          <div style="display:flex; align-items:center; gap:0.55rem;">
-            <span style="width:2rem;height:2rem;border-radius:99px;background:rgba(213,153,36,0.16);color:var(--primary-300);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;">${r.name[0]}</span>
-            <div>
-              <div style="font-size:12px; font-weight:700;">${r.name}</div>
-              <div style="font-size:10px; color:var(--fg-400);">${r.role}</div>
-            </div>
-          </div>
-          <span style="color:var(--primary-300); font-size:11px;">★★★★★</span>
-        </div>
-        <p style="margin:0.65rem 0; font-size:11.5px; line-height:1.5; color:var(--fg-200); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">"${r.text}"</p>
-        <div class="font-label" style="font-size:9px; color:var(--primary-300);">${r.tag}</div>
-      `;
-      marqueeTrack.appendChild(m);
-    });
 
     let activeReviewFilter = 'all';
     function renderReviews() {
@@ -1445,7 +1415,7 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   </script>
 
-  <!-- Banner trình chiếu ngẫu nhiên (chỉ hiển thị ảnh, không chú thích/tiêu đề) -->
+  <!-- Banner trình chiếu ngẫu nhiên (2 lớp crossfade, chỉ hiển thị ảnh) -->
   <script>
     (function () {
       const FALLBACK_PHOTOS = [
@@ -1463,11 +1433,13 @@
         .map((item) => (typeof item === 'string' ? item : item && item.src))
         .filter(Boolean);
 
-      const imgEl = document.getElementById('homeBannerImg');
-      if (!imgEl || !sources.length) return;
+      const imgA = document.getElementById('homeBannerImgA');
+      const imgB = document.getElementById('homeBannerImgB');
+      if (!imgA || !imgB || !sources.length) return;
 
+      let activeEl = imgA;
+      let hiddenEl = imgB;
       let currentIdx = -1;
-      let timer = null;
 
       function pickRandomIndex(exclude) {
         if (sources.length === 1) return 0;
@@ -1478,25 +1450,40 @@
 
       function showRandomPhoto() {
         currentIdx = pickRandomIndex(currentIdx);
-        const src = sources[currentIdx];
+        const targetSrc = sources[currentIdx];
+        const loader = new Image();
 
-        imgEl.style.opacity = '0.35';
-        imgEl.onload = () => { imgEl.style.opacity = '1'; };
-        imgEl.onerror = () => {
-          imgEl.onerror = null;
-          if (FALLBACK_PHOTOS[0] && imgEl.src !== FALLBACK_PHOTOS[0]) {
-            imgEl.src = FALLBACK_PHOTOS[0];
-          } else {
-            imgEl.src = makeFallbackSvg('Banner');
-          }
-          imgEl.style.opacity = '1';
+        loader.onload = () => {
+          hiddenEl.src = targetSrc;
+          hiddenEl.classList.add('is-active');
+          activeEl.classList.remove('is-active');
+          const temp = activeEl;
+          activeEl = hiddenEl;
+          hiddenEl = temp;
         };
-        imgEl.src = src;
+
+        loader.onerror = () => {
+          const safeSrc = FALLBACK_PHOTOS[0] || makeFallbackSvg('Banner');
+          hiddenEl.src = safeSrc;
+          hiddenEl.classList.add('is-active');
+          activeEl.classList.remove('is-active');
+          const temp = activeEl;
+          activeEl = hiddenEl;
+          hiddenEl = temp;
+        };
+
+        loader.src = targetSrc;
       }
 
-      showRandomPhoto();
+      activeEl.onerror = () => {
+        activeEl.onerror = null;
+        activeEl.src = FALLBACK_PHOTOS[0] || makeFallbackSvg('Banner');
+      };
+      activeEl.src = sources[0];
+      currentIdx = 0;
+
       if (sources.length > 1) {
-        timer = setInterval(showRandomPhoto, 3500);
+        setInterval(showRandomPhoto, 3500);
       }
     })();
   </script>
@@ -1574,8 +1561,7 @@
       .museum-spotlight,
       .tilt-card,
       .float-3d,
-      .sheen,
-      .marquee-track {
+      .sheen {
         animation: none !important;
         transition: none !important;
       }

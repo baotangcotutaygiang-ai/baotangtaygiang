@@ -35,6 +35,30 @@
     .home-random-banner img.is-active {
       opacity: 1;
     }
+.home-map-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  min-height: 240px;
+  max-height: 440px;
+  margin-top: 1.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(240, 100, 84, 0.35);
+  background: var(--bg-100);
+}
+.home-map-box iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+.home-map-link {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 5;
+}
 
     :root {
       --bg-50: #0d0c0c;
@@ -900,6 +924,22 @@
           </div>
           <a href="tel:+84976988605" class="btn-dark" style="padding:0.55rem 1rem; font-size:12px;"><i class="ri-phone-line"></i> Gọi bảo tàng</a>
         </div>
+        <div id="homeMapEmbed" class="home-map-box reveal" aria-label="Bản đồ Làng truyền thống Cơtu Tây Giang">
+  <iframe
+    title="Bản đồ Làng truyền thống Cơtu Tây Giang"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    src="https://maps.google.com/maps?q=15.8838623,107.4958831&hl=vi&z=15&t=k&output=embed">
+  </iframe>
+  <a
+    href="https://www.google.com/maps/place/L%C3%A0ng+truy%E1%BB%81n+th%E1%BB%91ng+C%C6%A1tu+T%C3%A2y+Giang/@15.8838623,107.4958831,1458m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3141d9eebfa1ea35:0xdc59fb39aa55046b!8m2!3d15.8838623!4d107.4958831!16s%2Fg%2F11fskp9j75?entry=ttu&g_ep=EgoyMDI2MTIwNi4wIKXMDSoASAFQAw%3D%3D"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="btn-dark home-map-link"
+    style="padding:0.48rem 0.85rem; font-size:11.5px; background:rgba(9,12,9,0.88);">
+    <i class="ri-external-link-line"></i> Mở Google Maps
+  </a>
+</div>
 
         <div class="card-surface cotu-weave reveal" style="margin-top:1.5rem; padding:1.75rem;">
           <div class="grid-2" style="align-items:center;">

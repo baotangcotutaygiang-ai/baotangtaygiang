@@ -266,7 +266,7 @@
 
       photos.forEach((item, idx) => {
         const src = typeof item === 'string' ? item : (item && item.src) || '';
-        const caption = (typeof item === 'object' && item && item.caption) || `Ảnh ${idx + 1}`;
+        
         if (!src) return;
 
         const figure = document.createElement('figure');
@@ -277,7 +277,7 @@
 
         const img = document.createElement('img');
         img.src = src;
-        
+        img.alt = caption;
         img.loading = 'lazy';
         img.onerror = function () {
           this.closest('figure').style.display = 'none';

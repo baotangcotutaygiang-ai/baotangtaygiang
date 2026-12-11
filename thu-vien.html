@@ -4,41 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thư viện ảnh — Bảo tàng Tây Giang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
   <style>
     :root {
-  --bg-50: #0d0c0c;
-  --bg-100: #181313;
-  --bg-200: #241919;
-  --bg-300: #3b2422;
-  --fg-50: #f5efe8;
-  --fg-100: #eae1d7;
-  --fg-200: #d8c5b4;
-  --fg-300: #b5a395;
-  --fg-400: #8c7b70;
-  --fg-950: #120909;
-  --primary-300: #f06454;
-  --primary-400: #d93827;
-  --primary-500: #b02517;
-  --secondary-500: #8c5244;
-  --accent-300: #d8c5b4;
-}
+      --bg-50: #0d0c0c;
+      --bg-100: #181313;
+      --bg-200: #241919;
+      --bg-300: #3b2422;
+      --fg-50: #f5efe8;
+      --fg-100: #eae1d7;
+      --fg-200: #d8c5b4;
+      --fg-300: #b5a395;
+      --fg-400: #8c7b70;
+      --fg-950: #120909;
+      --primary-300: #f06454;
+      --primary-400: #d93827;
+      --primary-500: #b02517;
+      --secondary-500: #8c5244;
+      --accent-300: #d8c5b4;
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
       background: var(--bg-50);
       color: var(--fg-50);
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
+
     .font-heading { font-family: 'Playfair Display', Georgia, serif; }
     .font-label { text-transform: uppercase; letter-spacing: 0.14em; }
+
     .cotu-weave {
       background-image:
         radial-gradient(circle at 20% 20%, rgba(213, 153, 36, 0.08), transparent 45%),
         repeating-linear-gradient(45deg, rgba(245, 201, 107, 0.04) 0px, rgba(245, 201, 107, 0.04) 1px, transparent 1px, transparent 14px),
         repeating-linear-gradient(-45deg, rgba(42, 104, 72, 0.055) 0px, rgba(42, 104, 72, 0.055) 1px, transparent 1px, transparent 14px);
     }
+
     .wrap { max-width: 1280px; margin: 0 auto; padding: 0 1.25rem; }
 
     .site-header {
@@ -47,16 +57,19 @@
       background: rgba(9, 12, 9, 0.92);
       backdrop-filter: blur(16px);
     }
+
     .header-bar {
-      display: flex; height: 4.5rem; align-items: center; justify-content: space-between; gap: 0.75rem;
-      max-width: 1280px; margin: 0 auto; padding: 0 1.25rem;
+      display: flex; min-height: 4.5rem; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 0.75rem; max-width: 1280px; margin: 0 auto; padding: 0.5rem 1.25rem;
     }
+
     .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: inherit; }
     .brand-icon {
       width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; overflow: hidden;
       border: 1px solid rgba(213, 153, 36, 0.45); background: var(--bg-100);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .brand-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .nav-pill {
       display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap;
@@ -80,6 +93,7 @@
       font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em;
       color: var(--primary-300);
     }
+
     .btn-dark {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       border-radius: 0.75rem; cursor: pointer; text-decoration: none;
@@ -88,38 +102,34 @@
     }
     .btn-dark:hover { border-color: rgba(213, 153, 36, 0.5); color: var(--primary-300); }
 
-    .filter-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 0.75rem; margin: 2rem 0 1.25rem;
+    .page-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 1rem; padding: 2.25rem 0 1.25rem; border-bottom: 1px solid rgba(37, 51, 39, 0.65);
     }
-    .filter-pill {
-      cursor: pointer; border-radius: 0.5rem; padding: 0.45rem 0.85rem; font-size: 12px;
-      border: 1px solid rgba(37, 51, 39, 0.75); background: rgba(16, 22, 17, 0.75);
-      color: var(--fg-300); transition: 0.2s;
-    }
-    .filter-pill.active, .filter-pill:hover {
-      border-color: rgba(245, 201, 107, 0.65); background: rgba(213, 153, 36, 0.18);
-      color: var(--primary-300); font-weight: 600;
-    }
+
     .gallery-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.25rem; padding: 1.75rem 0 3.5rem;
     }
-    .art-card {
-      border-radius: 1rem; border: 1px solid rgba(37, 51, 39, 0.8);
+
+    .photo-card {
+      margin: 0; border-radius: 1rem; border: 1px solid rgba(37, 51, 39, 0.8);
       background: rgba(16, 22, 17, 0.85); overflow: hidden;
-      display: flex; flex-direction: column; transition: 0.25s;
+      display: flex; flex-direction: column; transition: border-color 0.25s, transform 0.25s;
     }
-    .art-card:hover {
+    .photo-card:hover {
       border-color: rgba(213, 153, 36, 0.45); transform: translateY(-3px);
     }
-    .art-thumb {
-      position: relative; aspect-ratio: 4 / 3; background: #0d120e; overflow: hidden; cursor: zoom-in;
+    .photo-thumb {
+      aspect-ratio: 4 / 3; background: var(--bg-100); overflow: hidden; cursor: zoom-in;
     }
-    .art-thumb img {
-      width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;
+    .photo-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s ease;
     }
-    .art-card:hover .art-thumb img { transform: scale(1.05); }
-    .art-body { padding: 1.1rem; flex: 1; display: flex; flex-direction: column; }
+    .photo-card:hover .photo-thumb img { transform: scale(1.04); }
+    .photo-card figcaption {
+      padding: 0.85rem 1rem; font-size: 12.5px; line-height: 1.5; color: var(--fg-200);
+    }
 
     .modal {
       position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.88);
@@ -127,11 +137,17 @@
     }
     .modal.open { display: flex; }
     .modal-box {
-      max-width: 860px; width: 100%; border-radius: 1rem;
+      max-width: 900px; width: 100%; border-radius: 1rem;
       border: 1px solid rgba(213, 153, 36, 0.4); background: var(--bg-100);
-      overflow: hidden;
+      overflow: hidden; position: relative;
     }
-    .modal-box img { width: 100%; max-height: 62vh; object-fit: contain; background: #050705; display: block; }
+    .modal-box img {
+      width: 100%; max-height: 70vh; object-fit: contain; background: #050705; display: block;
+    }
+    .modal-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      padding: 0.9rem 1.15rem; border-top: 1px solid rgba(37, 51, 39, 0.7);
+    }
   </style>
 </head>
 <body class="cotu-weave">
@@ -139,68 +155,147 @@
     <div class="header-bar">
       <a href="index.html" class="brand">
         <span class="brand-icon">
-          <img src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/9209bb67a41294affe3b6ee92d95a658.jpeg" alt="Logo" />
+          <img src="https://static.readdy.ai/image/0fe8b3c9810636cadd34642f46e7c69e/9209bb67a41294affe3b6ee92d95a658.jpeg" alt="Logo Bảo tàng Cơ Tu" onerror="this.style.display='none'" />
         </span>
         <span>
-          <span class="font-heading" style="font-size:15px; font-weight:600; display:block;">Bảo tàng dân tộc Cơ Tu <span class="badge" style="padding:0.1rem 0.35rem; font-size:9px;">3D</span></span>
+          <span class="font-heading" style="font-size:15px; font-weight:600; display:block;">
+            Bảo tàng dân tộc Cơ Tu <span class="badge" style="padding:0.1rem 0.35rem; font-size:9px;">3D</span>
+          </span>
           <span style="font-size:10px; color:var(--fg-400);">Bảo tàng số Tây Giang</span>
         </span>
       </a>
 
-      <nav class="nav-pill">
+      <nav class="nav-pill" aria-label="Điều hướng">
         <a href="index.html">Khám phá</a>
         <a href="index.html#nhom-3d">Hiện vật 3D</a>
         <a href="index.html#ban-lang">Bản làng</a>
-        <a href="bosuutap.html" class="active">Bộ sưu tập</a>
-        <a href="#thu-vien">Thư viện</a>
+        <a href="bosuutap.html">Bộ sưu tập</a>
+        <a href="thu-vien.html" class="active">Thư viện</a>
         <a href="index.html#cong-dong">Cộng đồng</a>
         <a href="index.html#lien-he">Liên hệ</a>
       </nav>
-       <button type="button" id="bgmToggleBtn" class="btn-dark" style="padding:0.45rem 0.75rem; font-size:12px;" title="Bật / Tắt nhạc nền">
-  <i class="ri-volume-mute-line" id="bgmIcon"></i>
-  <span id="bgmLabel">Nhạc nền</span>
-</button>
-      <a href="index.html" class="btn-dark"><i class="ri-arrow-left-line"></i> Về trang chủ</a>
+
+      <div style="display:flex; align-items:center; gap:0.5rem;">
+        <button type="button" id="bgmToggleBtn" class="btn-dark" style="padding:0.45rem 0.75rem; font-size:12px;" title="Bật / Tắt nhạc nền">
+          <i class="ri-volume-mute-line" id="bgmIcon"></i>
+          <span id="bgmLabel">Nhạc nền</span>
+        </button>
+        <a href="index.html" class="btn-dark">
+          <i class="ri-arrow-left-line"></i> Về trang chủ
+        </a>
+      </div>
     </div>
   </header>
+
+  <div class="wrap">
+    <div class="page-head">
       <div>
-        <h1 style="margin:0; font-size:clamp(22px, 3vw, 32px);">Thư viện hình ảnh</h1>
-        <p style="margin:0.35rem 0 0; font-size:13px; color:var(--fg-200);" id="photoCount">Đang tải danh sách ảnh...</p>
+        <span class="badge"><i class="ri-image-2-line"></i> Kho tư liệu hình ảnh</span>
+        <h1 class="font-heading" style="margin:0.65rem 0 0; font-size:clamp(24px, 3.2vw, 36px);">Thư viện hình ảnh</h1>
+        <p style="margin:0.35rem 0 0; font-size:13px; color:var(--fg-300);" id="photoCount">Đang tải danh sách ảnh...</p>
       </div>
-      <a href="index.html" class="back-link">
+      <a href="index.html" class="btn-dark">
         <i class="ri-arrow-left-line"></i> Về trang chủ
       </a>
-    </header>
+    </div>
 
-    <main id="galleryGrid" class="gallery-grid"></main>
+    <main id="galleryGrid" class="gallery-grid" aria-live="polite"></main>
+  </div>
+
+  <!-- Khung xem ảnh phóng to -->
+  <div id="photoModal" class="modal" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-bar">
+        <span id="modalCaption" style="font-size:13px; color:var(--fg-200);"></span>
+        <button type="button" id="modalCloseBtn" class="btn-dark" style="padding:0.45rem 0.8rem;">
+          <i class="ri-close-line"></i> Đóng
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="gallery-data.js"></script>
   <script>
-    const photos = Array.isArray(window.BAO_TANG_GALLERY_PHOTOS)
-      ? window.BAO_TANG_GALLERY_PHOTOS
-      : [];
+    (function () {
+      const photos = Array.isArray(window.BAO_TANG_GALLERY_PHOTOS)
+        ? window.BAO_TANG_GALLERY_PHOTOS
+        : [];
 
-    const grid = document.getElementById('galleryGrid');
-    const countEl = document.getElementById('photoCount');
+      const grid = document.getElementById('galleryGrid');
+      const countEl = document.getElementById('photoCount');
+      const modal = document.getElementById('photoModal');
+      const modalImg = document.getElementById('modalImg');
+      const modalCaption = document.getElementById('modalCaption');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
 
-    if (countEl) {
-      countEl.textContent = `${photos.length} ảnh trong thư viện`;
-    }
+      function openModal(src, caption) {
+        if (!modal || !modalImg) return;
+        modalImg.src = src;
+        modalImg.alt = caption || '';
+        if (modalCaption) modalCaption.textContent = caption || '';
+        modal.classList.add('open');
+      }
 
-    if (grid) {
+      function closeModal() {
+        if (!modal) return;
+        modal.classList.remove('open');
+        if (modalImg) modalImg.src = '';
+      }
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      if (countEl) {
+        countEl.textContent = `${photos.length} ảnh trong thư viện`;
+      }
+
+      if (!grid) return;
+
+      if (!photos.length) {
+        grid.innerHTML = '<p style="color:var(--fg-300); font-size:13px;">Chưa có ảnh nào trong danh sách thư viện.</p>';
+        return;
+      }
+
       photos.forEach((item, idx) => {
+        const src = typeof item === 'string' ? item : (item && item.src) || '';
+        const caption = (typeof item === 'object' && item && item.caption) || `Ảnh ${idx + 1}`;
+        if (!src) return;
+
         const figure = document.createElement('figure');
         figure.className = 'photo-card';
-        figure.innerHTML = `
-          <img src="${item.src}" alt="${item.caption || 'Ảnh thư viện ' + (idx + 1)}" loading="lazy" />
-          <figcaption>${item.caption || 'Ảnh ' + (idx + 1)}</figcaption>
-        `;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'photo-thumb';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = caption;
+        img.loading = 'lazy';
+        img.onerror = function () {
+          this.closest('figure').style.display = 'none';
+        };
+
+        thumb.addEventListener('click', () => openModal(src, caption));
+        thumb.appendChild(img);
+
+        const figcap = document.createElement('figcaption');
+        figcap.textContent = caption;
+
+        figure.appendChild(thumb);
+        figure.appendChild(figcap);
         grid.appendChild(figure);
       });
-    }
+    })();
   </script>
-  </script>
+
   <audio id="bgMusic" preload="metadata"></audio>
   <script>
     (function () {

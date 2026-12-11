@@ -266,7 +266,7 @@
 
       photos.forEach((item, idx) => {
         const src = typeof item === 'string' ? item : (item && item.src) || '';
-        
+        const caption = (typeof item === 'object' && item && item.caption) || '';
         if (!src) return;
 
         const figure = document.createElement('figure');

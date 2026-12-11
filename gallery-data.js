@@ -2,7 +2,7 @@
 // Khi thêm/xóa ảnh trong thư mục GitHub, chỉ cần cập nhật mảng BAO_TANG_GALLERY_PHOTOS dưới đây.
 window.BAO_TANG_GALLERY_PHOTOS = [
   { src: 'images/gallery/ChatGPT Image Jul 18, 2026, 03_39_42 PM.png' },
-  { src: 'images/gallery/ban.png', caption: 'Kiến trúc Nhà Gươl Tây Giang' },
-  { src: 'images/gallery/anh-03.jpg', caption: 'Nghệ thuật dệt thổ cẩm thủ công' },
-  { src: 'images/gallery/anh-04.jpg', caption: 'Âm vang cồng chiêng và lễ hội bản làng' }
+  { src: 'images/gallery/ban.png' },
+  { src: 'images/gallery/anh-03.jpg' },
+  { src: 'images/gallery/anh-04.jpg' }
 ];

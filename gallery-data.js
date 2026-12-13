@@ -12,6 +12,5 @@ window.BAO_TANG_GALLERY_PHOTOS = [
   { src: 'images/gallery/bd6aa537-ebb8-44ad-8fa8-c29722c98eda.jpg' },
   { src: 'images/gallery/be49912c-eaec-42f4-8a26-d4a209bec0f2.jpg' },
   { src: 'images/gallery/ce36b002-3825-44f3-9da6-1c2902fa2609.jpg' },
-  { src: 'images/gallery/ef1ffed6-9b35-4bf6-8a76-52b9bbeb27d6.jpg' },
-  { src: 'images/gallery/IMG-0180-2095-1615082577.webp' }
+  { src: 'images/gallery/ef1ffed6-9b35-4bf6-8a76-52b9bbeb27d6.jpg' }
 ];
